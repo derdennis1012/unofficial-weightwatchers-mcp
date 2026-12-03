@@ -63,7 +63,7 @@ async function heroParts() {
 
 /* ------------------------------------------------------------------ brand rasters */
 const iconSvg = (size, { pad = 0 } = {}) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${32 + pad * 2} ${32 + pad * 2}" width="${size}" height="${size}" style="display:block">${pad ? `<rect x="${-pad}" y="${-pad}" width="${32 + pad * 2}" height="${32 + pad * 2}" fill="${COLORS.deep}"/>` : ''}${markInner()}</svg>`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${32 + pad * 2} ${32 + pad * 2}" width="${size}" height="${size}" style="display:block">${pad ? `<rect x="${-pad}" y="${-pad}" width="${32 + pad * 2}" height="${32 + pad * 2}" fill="${COLORS.blue}"/>` : ''}${markInner()}</svg>`;
 
 function socialHtml(w, h, parts) {
   return doc(`
