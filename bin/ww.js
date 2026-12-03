@@ -18,6 +18,7 @@
  *   ww activity [YYYY-MM-DD]         exercises of the week from that day
  *   ww get <path> [--full]           any GET on the cmx host
  *   ww tools                         list the MCP tools
+ *   ww serve [--port 8787] [--read-only] [--allow-raw] [--no-mcp] [--rate-limit n]   local HTTP API
  */
 
 import process from 'node:process';
@@ -133,6 +134,8 @@ const HELP = [
   '  ww weight [--limit n]            weigh-ins, newest first',
   '  ww activity [YYYY-MM-DD]         exercises of the seven days from that day',
   '  ww get <path> [--full]           any GET on the cmx host',
+  '  ww serve [--host h] [--port n] [--read-only] [--allow-raw] [--no-mcp] [--rate-limit n] [--show-key]',
+  '                                   local HTTP API: REST, OpenAPI at /openapi.json, MCP at /mcp (docs/http-api.md)',
   '  ww tools                         list the MCP tools',
   '',
   'Everywhere: --json for raw output, --region <tld> (default: WW_REGION or de).',
@@ -267,6 +270,12 @@ async function main() {
     case 'get': {
       if (!rest[0]) throw new Error('Usage: ww get api/v3/public/foods/<id>');
       return out(await ww.call(rest[0], { query: flags.full ? { fullDetails: true } : undefined }));
+    }
+
+    case 'serve': {
+      const { runServe } = await import('../src/http/serve.js');
+      await runServe(flags);
+      return; // the open server keeps the process alive
     }
 
     case 'tools':

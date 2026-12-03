@@ -1,6 +1,7 @@
 /** Raw API access for everything without a dedicated tool. */
 
 import { z } from 'zod';
+import { WWError } from '../core/errors.js';
 import { defineTool } from './util.js';
 
 export const tools = [
@@ -20,7 +21,7 @@ export const tools = [
     handler: async (a, ww) => {
       const method = a.method ?? 'GET';
       if (method !== 'GET' && process.env.WW_ALLOW_RAW_WRITES !== '1') {
-        throw new Error(`ww_api_call: ${method} is disabled. Only GET is allowed unless the server is started with WW_ALLOW_RAW_WRITES=1. Prefer the dedicated tools.`);
+        throw new WWError(`ww_api_call: ${method} is disabled. Only GET is allowed unless the server is started with WW_ALLOW_RAW_WRITES=1. Prefer the dedicated tools.`, 'raw_writes_disabled');
       }
       return ww.call(a.path, { method, body: a.body, query: a.query });
     },
