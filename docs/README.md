@@ -6,6 +6,8 @@
 | [MCP clients](mcp-clients.md) | Configuration for Claude Desktop, Claude Code, Cursor, VS Code and generic stdio clients |
 | [Claude Desktop](claude-desktop.md) | The one-click `.mcpb` extension |
 | [CLI reference](cli.md) | Every `ww` command and option |
+| [Library](library.md) | Use it from Node.js: sessions and storage, all methods, errors, browser and framework notes |
+| [HTTP API](http-api.md) | `ww serve`: REST, OpenAPI, MCP over HTTP, API key, security |
 | [Tool reference](tools.md) | All MCP tools with parameters and examples (generated) |
 | [Configuration](configuration.md) | Environment variables, files, region, password handling |
 | [Troubleshooting](troubleshooting.md) | Expired sessions, region problems, keychain problems, API changes |

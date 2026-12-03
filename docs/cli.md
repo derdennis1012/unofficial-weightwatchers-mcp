@@ -75,3 +75,13 @@ A GET against the cmx host, for exploring the API. `--full` adds `fullDetails=tr
 Lists the MCP tools and whether each reads, writes or deletes.
 
 The CLI has no commands that write: use the MCP tools or the library to create, change or delete data.
+
+## ww serve
+
+```bash
+ww serve [--host 127.0.0.1] [--port 8787] [--read-only] [--allow-raw] [--no-mcp] [--rate-limit 120] [--quiet]
+ww serve --show-key
+```
+
+Starts the local HTTP API (REST, OpenAPI, MCP over HTTP) with your stored session. See
+[http-api.md](http-api.md). `ww-api` is the same as a standalone command.

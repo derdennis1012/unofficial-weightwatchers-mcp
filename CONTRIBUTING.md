@@ -23,12 +23,16 @@ a GitHub setting, not a judgement about your change. Run `npm run check` locally
 bin/          ww CLI entry point
 src/
   index.js    stdio entry point (bin), delegates to mcp/stdio.js
-  lib.js      public package export
-  core/       config, auth (sign-in, renewal), keychain, client (transport)
+  lib.js      public package export (Node); lib.web.js without node: modules
+  core/       platform-neutral: config, errors, storage, auth, client (no node: imports)
+  node/       file storage, keychain, Node defaults
+  http/       local HTTP API (ww serve)
   api/        client methods per area (diary, foods, account); new areas go here
   tools/      MCP tool definitions per area (zod schemas)
   mcp/        MCP server wrapper (tool listing and calls) and stdio entry
   login/      local sign-in page for ww_login
+types/        hand-written TypeScript declarations (npm run typecheck)
+examples/     library examples
 test/         offline tests, opt-in live suite in test/live/
 docs/         documentation (tools.md is generated)
 site/         project website (GitHub Pages)

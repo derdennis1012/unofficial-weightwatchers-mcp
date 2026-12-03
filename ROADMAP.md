@@ -9,7 +9,7 @@ well-bounded.
 - Publish to npm so `npx -y unofficial-weightwatchers-mcp` works, and list the server in the MCP
   Registry (`server.json` is prepared).
 - Run the live test suite against a real session and fix what it finds (`npm run test:live`).
-- Stabilise the library API of `WeightWatchers`; document it as a supported interface.
+- Stabilise the library API of `WeightWatchers`: documented in [docs/library.md](docs/library.md) with types; the 1.0 promise comes after the live run.
 - Verify other regions (`com`, `co.uk`, ...). `de` is the only tested one.
 
 ## Candidate features
@@ -31,6 +31,8 @@ verified against a real account first (see the status column in [docs/api.md](do
 | Recipe albums and recommendations | Editorial albums are verified (read); recommendations are unverified. |
 | Profile and settings | Water goal and serving size live in the profile (`PUT`, unverified); out of scope for now. |
 | Other login methods | Social logins have no password; a token hand-over like the Samsung Food project's would be needed. |
+| Direct browser use | Not possible: the WW API sends no CORS headers and the sign-in needs a `Cookie` header and a manual redirect. Browser apps go through their own backend or `ww serve` (see [docs/library.md](docs/library.md#browser-and-bundlers)). A CORS proxy would have to relay passwords and tokens and is out of scope. |
+| OAuth for the HTTP API | `ww serve` uses a static API key. Clients that only support OAuth (for example the ChatGPT connector UI) need a hosted design first. |
 | Hosted connector | Deliberately later, if at all. A hosted service would hold other people's WW passwords and health data (special category data under GDPR Art. 9). Until there is a design with end-to-end protection and a clear legal basis, this project stays local-only. |
 
 ## Quality and tooling

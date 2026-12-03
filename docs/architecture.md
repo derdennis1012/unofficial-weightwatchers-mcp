@@ -3,15 +3,26 @@
 ```
 bin/ww.js                 CLI
 src/index.js              stdio entry  -> src/mcp/stdio.js
-src/lib.js                library entry (imports api/ first, then exports the class)
-src/core/config.js        paths, region validation, local date
-src/core/auth.js          Auth: sign-in, token renewal, credentials, auth.json
-src/core/keychain.js      system credential store through platform tools (execFile, no shell)
-src/core/client.js        WeightWatchers: transport (call), host allowlist, 401 retry
+src/lib.js                Node library entry: core + file storage + keychain defaults
+src/lib.web.js            platform-neutral entry (no node:* imports); exports "./web" and the browser/worker/edge conditions
+src/core/                 platform-neutral: no node: imports
+  config.js               region validation, local date
+  errors.js               WWError, WWAuthError, WWApiError
+  storage.js              session storage interface, MemoryStorage
+  auth.js                 Auth: sign-in, token renewal, credentials, session via storage
+  net.js                  fetch wrapper (network errors, CORS hint)
+  client.js               WeightWatchers: transport (call), host allowlist, 401 retry, login/resume
+src/node/                 Node defaults
+  file-storage.js         FileStorage ($WW_HOME/auth.json, mode 600)
+  keychain.js             system credential store through platform tools (execFile, no shell)
+  auth.js, client.js      Auth and WeightWatchers with those defaults (used by CLI and MCP server)
+src/http/                 local HTTP API: server, routes, OpenAPI, MCP over HTTP, API key, rate limit
+types/                    hand-written .d.ts (checked against the class by test/types.test.js)
 src/api/<area>.js         client methods per area, installed onto WeightWatchers.prototype
 src/tools/<area>.js       MCP tool definitions (zod), one file per area
 src/mcp/server.js         tool listing, call wrapper, error mapping, result packing
 src/login/                local sign-in page for ww_login
+examples/                 library examples (basic, Express, Next.js), runnable offline against a mock
 ```
 
 ## Sign-in flow

@@ -6,6 +6,35 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Library: documented public API ([docs/library.md](docs/library.md)) with hand-written TypeScript types
+  (`types/`, checked against the class and compiled in CI together with `examples/*.ts`).
+- Session storage abstraction: `storage: { load, save, clear? }`, `MemoryStorage`, `FileStorage`
+  (default of the Node entry, `$WW_HOME/auth.json`). A client can run without the file system.
+- `WeightWatchers.login({ email, password, region, storage })`, `WeightWatchers.resume({ tokenId })`,
+  `ww.session()`, `onSessionChange` callback, `timeoutMs`, global `fetch` looked up at call time.
+- Error classes `WWError`, `WWAuthError`, `WWApiError` with stable `code`s (old names `AuthError` and
+  `WwError` still work).
+- Platform-neutral entry `unofficial-weightwatchers-mcp/web` (also for the `browser`, `worker`,
+  `workerd` and `edge-light` export conditions) without any `node:*` import; a clear `cors_blocked`
+  error in browser pages.
+- Examples: `basic.mjs`, `express-backend.mjs`, `nextjs-route.ts`, `session-store.mjs` (encrypted per-user
+  sessions), offline mock.
+- Local HTTP API: `ww serve` and `ww-api`. REST routes for the main areas, every tool at
+  `POST /v1/tools/{name}`, OpenAPI 3.1 at `/openapi.json`, docs page at `/docs`, MCP over Streamable
+  HTTP at `/mcp`. Loopback by default, API key (`WW_API_KEY` or `$WW_HOME/api-key`), `--read-only`,
+  `--allow-raw`, rate limit, body limit ([docs/http-api.md](docs/http-api.md)).
+
+### Changed
+
+- `src/core/` is platform-neutral; file storage, keychain and the Node defaults moved to `src/node/`
+  (`src/core/keychain.js` is now `src/node/keychain.js`). The `WeightWatchers` and `Auth` exports of the
+  package keep their names and defaults.
+- `Auth.save()` is asynchronous; `auth.status()` reports `storage` (and `file` for file storage).
+- `ww_api_call` signals a refused raw write with the error code `raw_writes_disabled`.
+- Dockerfile documents the HTTP mode.
+
 ### Security
 
 - `WW_REGION` accepts only a fixed list of WW markets (`de`, `com`, `co.uk`, `fr`, `nl`, `be`, `ch`,

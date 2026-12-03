@@ -8,7 +8,8 @@
 | `WW_EMAIL` | none | Account e-mail for unattended sign-in. Needs `WW_PASSWORD`. |
 | `WW_PASSWORD` | none | Account password for unattended re-login on servers. Never written to disk. Takes precedence over the credential store. |
 | `WW_ALLOW_RAW_WRITES` | unset | Set to `1` to let `ww_api_call` send POST, PUT and DELETE. Without it the tool only does GET. |
-| `WW_HOME` | `~/.weightwatchers` | Config directory. |
+| `WW_API_KEY` | generated | API key of `ww serve` (at least 16 characters); overrides `$WW_HOME/api-key`. See [HTTP API](http-api.md). |
+| `WW_HOME` | `~/.weightwatchers` | Config directory (`auth.json`, `api-key`). |
 
 Order for the region: `--region` / constructor option, then `WW_REGION`, then the stored sign-in, then `de`.
 

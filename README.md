@@ -37,13 +37,14 @@
 ## What you can do
 
 WeightWatchers has no public API. This project uses the private API behind the WW apps (the old web tracker has been switched off) and gives
-you three ways to use it:
+you four ways to use it:
 
 | Way | What it is |
 |---|---|
 | **MCP server** | 42 tools for Claude, Cursor, VS Code and any other MCP client |
 | **CLI** (`ww`) | Sign in, day summary, tracked foods, food search and read-only views of recipes, foods, meals, water, weight and activity in the terminal |
-| **Library** | The `WeightWatchers` class for your own Node.js code |
+| **Library** | The typed `WeightWatchers` class for your own Node.js code, Express/Next.js backends and serverless functions ([docs/library.md](docs/library.md)) |
+| **HTTP API** (`ww serve`) | Local REST + OpenAPI + MCP over HTTP for scripts, n8n and other languages ([docs/http-api.md](docs/http-api.md)) |
 
 What the tools cover today: the day summary (points used, target, remaining, weekly allowance,
 nutrition against targets, weight), the food diary (list, add, change, remove, copy a day or meal),
@@ -169,17 +170,50 @@ ww tools
 
 Every command accepts `--json`. See [docs/cli.md](docs/cli.md).
 
-## Library
+## Use as a library
 
-```js
-import { WeightWatchers } from 'unofficial-weightwatchers-mcp';
-
-const ww = new WeightWatchers({ region: 'de' });
-const day = await ww.daySummary('2026-01-15');
-const tracked = await ww.tracked('2026-01-15');
+```bash
+npm install unofficial-weightwatchers-mcp
 ```
 
-The client needs a stored sign-in (`ww login`) or `WW_EMAIL` and `WW_PASSWORD`.
+```js
+import { WeightWatchers, MemoryStorage, today } from 'unofficial-weightwatchers-mcp';
+
+// Sign in once. The password is used once and never stored; the session goes to `storage`.
+const ww = await WeightWatchers.login({
+  email: 'you@example.com',
+  password: process.env.WW_PASSWORD,
+  region: 'de',
+  storage: new MemoryStorage(), // or your own { load, save } on top of a database
+});
+
+const day = await ww.daySummary(today());
+console.log(day.pointsDetails.dailyPointsRemaining);
+await ww.track(today(), [{ name: 'Snack', points: 3, timeOfDay: 'anytime', isQuickAdd: true }]);
+```
+
+- **Typed** (TypeScript types are included) and **no file system needed**: pass a `storage` to keep
+  sessions per user in your own database; resume later with `new WeightWatchers({ storage })` or
+  `WeightWatchers.resume({ tokenId })`. Without options the Node entry uses the same session file as the CLI.
+- **Errors** are `WWAuthError` and `WWApiError` (with `status` and `code`); a 401 is retried once with a fresh token.
+- **Not for browsers.** WW's API allows no cross-origin calls. Use the library in a backend (Express,
+  a Next.js route handler, serverless) or call [`ww serve`](docs/http-api.md). Bundlers get a
+  `node:`-free build through the `exports` map.
+- A stored session is access to health data: encrypt it at rest. Details, all methods and examples:
+  [docs/library.md](docs/library.md), `examples/`.
+
+## HTTP API
+
+```bash
+ww login
+ww serve                      # http://127.0.0.1:8787, read-only with --read-only
+curl -H "Authorization: Bearer $(ww serve --show-key)" http://127.0.0.1:8787/v1/day/2026-12-03
+```
+
+Loopback only by default, API key required, OpenAPI 3.1 at `/openapi.json`, a docs page at `/docs`,
+REST routes for the main areas, every tool at `POST /v1/tools/{name}`, and MCP over Streamable HTTP
+at `/mcp`. Rate and body limits, `--read-only`, and raw writes only with `WW_ALLOW_RAW_WRITES=1`.
+See [docs/http-api.md](docs/http-api.md).
 
 ## Safety
 
@@ -204,7 +238,7 @@ The client needs a stored sign-in (`ww login`) or `WW_EMAIL` and `WW_PASSWORD`.
 ## Documentation
 
 [docs/README.md](docs/README.md) has the full index: [getting started](docs/getting-started.md),
-[MCP clients](docs/mcp-clients.md), [CLI](docs/cli.md), [tool reference](docs/tools.md),
+[MCP clients](docs/mcp-clients.md), [CLI](docs/cli.md), [library](docs/library.md), [HTTP API](docs/http-api.md), [tool reference](docs/tools.md),
 [configuration](docs/configuration.md), [troubleshooting](docs/troubleshooting.md),
 [FAQ](docs/faq.md), [architecture](docs/architecture.md).
 
