@@ -1,0 +1,19 @@
+{
+  "providerId": "cmx",
+  "id": "00000000-0000-4000-8000-00000000000a",
+  "activityId": "00000000-0000-4000-8000-000000000009",
+  "name": "Bergauf gehen",
+  "minutes": 20,
+  "steps": 0,
+  "points": 2,
+  "calories": 0,
+  "trackDate": "2026-12-03",
+  "trackTime": "06:00:00",
+  "providerSource": null,
+  "memberId": "00000000-0000-4000-8000-00000000c0de",
+  "isSteps": false,
+  "descriptor": "mittlere Intensität",
+  "isFavorite": false,
+  "isEditable": true,
+  "timezoneOffset": 0
+}

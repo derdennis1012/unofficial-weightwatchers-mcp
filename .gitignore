@@ -1,0 +1,13 @@
+node_modules/
+*.har
+.omc/
+.tmp/
+.env
+auth.json
+*.tgz
+.DS_Store
+*.bak*
+dist/
+coverage/
+# API discovery workspace (raw captures, may contain personal data)
+.discovery/

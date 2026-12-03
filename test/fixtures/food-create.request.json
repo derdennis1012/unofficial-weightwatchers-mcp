@@ -1,0 +1,22 @@
+{
+  "name": "zz-mcp-test Lebensmittel 1",
+  "portions": [
+    {
+      "name": "Portion",
+      "default": true,
+      "isActive": true,
+      "size": 1,
+      "nutrition": {
+        "calories": 250,
+        "protein": 10,
+        "fat": 8,
+        "saturatedFat": 3,
+        "carbs": 30,
+        "sugar": 12,
+        "addedSugar": 5,
+        "fiber": 4,
+        "salt": 0.5
+      }
+    }
+  ]
+}

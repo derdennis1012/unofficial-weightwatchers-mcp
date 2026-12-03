@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeightWatchers MCP server for Claude · daily points and food diary (unofficial)</title>
+  <meta name="description" content="Unofficial WeightWatchers (WW) MCP server, CLI and library. Ask your AI assistant for your daily points, search foods, calculate points and track meals. Open source, MIT, credentials stay on your computer.">
+  <meta name="keywords" content="WeightWatchers MCP server, WW points, WeightWatchers API, Claude, Model Context Protocol, MCP, food tracking, unofficial">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{SITE_URL}}">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unofficial WeightWatchers MCP">
+  <meta property="og:title" content="WeightWatchers MCP server for Claude (unofficial)">
+  <meta property="og:description" content="Daily points and your food diary, from your AI assistant. Open source, local, unofficial.">
+  <meta property="og:url" content="{{SITE_URL}}">
+  <meta property="og:image" content="{{SITE_URL}}og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{SITE_URL}}og.png">
+  <link rel="icon" href="{{BASE}}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{BASE}}favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{BASE}}apple-touch-icon.png">
+  <link rel="stylesheet" href="{{BASE}}styles.css?v={{BUILD}}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{BASE}}" aria-label="Unofficial WeightWatchers MCP, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0E2F2D"/><rect x="6" y="17" width="5" height="9" rx="1" fill="#F4F1EA"/><rect x="13.5" y="12" width="5" height="14" rx="1" fill="#F4F1EA"/><rect x="21" y="6" width="5" height="20" rx="1" fill="#F4F1EA"/><circle cx="8.5" cy="10" r="2.6" fill="#2DD4BF"/></svg><span><small>unofficial</small> WeightWatchers MCP</span></a>
+    <nav class="links" aria-label="Main"><a href="#tools">Tools</a><a href="#login">Sign-in</a><a href="{{DOCS}}README.md">Docs</a><a href="{{REPO}}">GitHub</a></nav>
+  </div>
+</header>
+<div class="notice" role="note"><div class="wrap"><strong>Unofficial.</strong> Not affiliated with or endorsed by WW International or WeightWatchers. It uses a private API that can change and may violate the WW terms. Write tools change your real tracking data.</div></div>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">MCP server · CLI · library</p>
+      <h1>Ask your assistant how many points are left.</h1>
+      <p class="lede">An open source connector between your WeightWatchers account and Claude, Cursor or your terminal. It reads your day, searches the food catalogue, calculates points and tracks meals when you tell it to. Nothing runs on a server of ours: your sign-in stays on your computer.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#setup">Set it up</a>
+        <a class="btn" href="{{REPO}}">View on GitHub</a>
+      </div>
+    </div>
+    <div class="terminal" aria-label="Example session">
+<pre><span class="dim">you</span>      How many points do I have left today?
+<span class="acc">ww_day</span>   <span class="dim">read-only</span>
+<span class="dim">claude</span>   Used 17 of 30. 13 left today, plus 21
+         from the weekly allowance.
+
+<span class="dim">you</span>      Track 80 g basmati rice for dinner.
+<span class="acc">ww_search_food</span> <span class="dim">read-only</span>
+<span class="acc">ww_track</span>  <span class="dim">asks first: writes to your diary</span>
+<span class="dim">claude</span>   Added to evening. 13 - 3 = 10 left.</pre>
+    </div>
+  </div>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What it covers</h2>
+      <p class="section-lede">{{TOOL_COUNT}} tools today: {{ACCESS_SUMMARY}}.</p>
+      <ul class="ledger">
+        <li><b>Day</b><span>Points used, target and remaining, weekly allowance, nutrition against your targets, latest weight.</span></li>
+        <li><b>Diary</b><span>What you tracked, by meal slot. Add entries from a food or as a quick entry, remove them again.</span></li>
+        <li><b>Food search</b><span>The WW catalogue with portions, plus your frequent and recent foods. The assistant picks the match in conversation.</span></li>
+        <li><b>Points</b><span>The WW points formula for any nutrition values per portion, without touching your account.</span></li>
+        <li><b>Recipes and own foods</b><span>Create your own recipes, foods and saved meals in WW so WW computes the points, then track them. Favorites too.</span></li>
+        <li><b>Water, activity, weight</b><span>Water per day, exercises with a points preview, and weigh-ins (read only).</span></li>
+        <li><b>Raw access</b><span>Any other endpoint of the private API, for exploring. No safety net.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="setup">
+    <div class="wrap cols">
+      <div>
+        <h2>Set it up in two steps</h2>
+        <p class="section-lede">Needs Node.js 20 or newer and a WW account with e-mail and password login. Region <code>de</code> is tested; others are experimental (<code>WW_REGION</code>).</p>
+        <ol class="steps">
+          <li><strong>Sign in once</strong>The password is asked without echo and goes only to WeightWatchers. It is not written to any file.</li>
+          <li><strong>Add the server to your client</strong>Claude Code, Claude Desktop, Cursor, VS Code or any stdio client. Claude Desktop can use the one-click extension.</li>
+        </ol>
+      </div>
+      <div class="terminal" aria-label="Setup commands">
+<pre><span class="dim"># 1. sign in</span>
+npx --package unofficial-weightwatchers-mcp \
+  ww login --email you@example.com
+
+<span class="dim"># 2. Claude Code</span>
+claude mcp add --scope user weightwatchers -- \
+  npx -y unofficial-weightwatchers-mcp
+
+<span class="dim"># other clients: see the docs</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <h2>Tools</h2>
+      <p class="section-lede">Every tool carries MCP annotations, so your client can run reads freely and ask before anything that writes or deletes. Full parameters in the <a href="{{DOCS}}tools.md">tool reference</a>.</p>
+      <!--@tools-->
+    </div>
+  </section>
+
+  <section id="login">
+    <div class="wrap">
+      <h2>Your password, handled carefully</h2>
+      <p class="section-lede">WeightWatchers sessions last a few hours. Here is how the project keeps you signed in without leaving a plaintext password around.</p>
+      <ul class="rules">
+        <li><h3>Never in a file</h3><p>The session token goes to <code>~/.weightwatchers/auth.json</code> with mode 600. The password does not.</p></li>
+        <li><h3>System credential store, if you want</h3><p><code>ww login --save-password</code> uses the macOS Keychain, libsecret on Linux or the Windows Credential Manager, through the platform tools, with no native dependency.</p></li>
+        <li><h3>Environment for servers</h3><p><code>WW_EMAIL</code> and <code>WW_PASSWORD</code> renew the session unattended. They are never written to disk.</p></li>
+        <li><h3>Sign in without the chat</h3><p>The <code>ww_login</code> tool opens a page on 127.0.0.1 with a random key. You type the password in your browser, not into the conversation.</p></li>
+        <li><h3>Only WeightWatchers</h3><p>Requests go to WW hosts only; any other host is refused. No telemetry, no server of ours.</p></li>
+        <li><h3>Nothing sensitive in logs</h3><p>Tokens, passwords and health values are never logged. Read the <a href="{{REPO}}/blob/main/SECURITY.md">security policy</a>.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="together">
+    <div class="wrap">
+      <h2>Works next to Samsung Food</h2>
+      <p class="section-lede">Run it together with <a href="https://github.com/derdennis1012/unofficial-samsung-food-mcp">Unofficial Samsung Food MCP</a>: the assistant reads a recipe there, creates it here as a WW recipe so WW computes the points, and tracks the portion. The two projects do not depend on each other.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Unofficial.</strong> This project is not affiliated with, endorsed by or supported by WW International, Inc. or WeightWatchers. The names are trademarks of their owners; no WW logo is used here.</p>
+    <p>MIT license. Made by <a href="https://qadsoft.dev">Dennis Bölling</a>. <a href="https://buymeacoffee.com/qadsoft" rel="noopener">Buy me a coffee</a> · <a href="{{REPO}}">GitHub</a> · <a href="{{DOCS}}README.md">Docs</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "foodAndMeals": [],
+  "activities": [
+    {
+      "type": "ACTIVITY",
+      "objectID": "00000000000000000000000000000000",
+      "_id": "00000000-0000-4000-8000-000000000009",
+      "_highlightResult": {
+        "name": {
+          "value": "Bergauf <em>gehen</em>",
+          "matchLevel": "full",
+          "fullyHighlighted": false,
+          "matchedWords": [
+            "gehen"
+          ]
+        }
+      },
+      "_rankingInfo": {
+        "nbTypos": 0,
+        "firstMatchedWord": 0,
+        "proximityDistance": 0,
+        "userScore": 0,
+        "geoDistance": 0,
+        "geoPrecision": 1,
+        "nbExactWords": 0,
+        "words": 0,
+        "filters": 0
+      },
+      "analytics": [
+        {
+          "index": "activities",
+          "hitPosition": 1,
+          "queryID": "00000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "type": "ACTIVITY",
+      "objectID": "00000000000000000000000000000000",
+      "_id": "00000000-0000-4000-8000-00000000000b",
+      "_highlightResult": {
+        "name": {
+          "value": "Bergauf <em>gehen</em>",
+          "matchLevel": "full",
+          "fullyHighlighted": false,
+          "matchedWords": [
+            "gehen"
+          ]
+        }
+      },
+      "_rankingInfo": {
+        "nbTypos": 0,
+        "firstMatchedWord": 0,
+        "proximityDistance": 0,
+        "userScore": 0,
+        "geoDistance": 0,
+        "geoPrecision": 1,
+        "nbExactWords": 0,
+        "words": 0,
+        "filters": 0
+      },
+      "analytics": [
+        {
+          "index": "activities",
+          "hitPosition": 2,
+          "queryID": "00000000000000000000000000000000"
+        }
+      ]
+    }
+  ],
+  "recipes": [],
+  "userData": {},
+  "analytics": [
+    {
+      "uuid": "00000000-0000-4000-8000-00000000c0de",
+      "searchId": "00000000-0000-4000-8000-00000000000c",
+      "queryId": "00000000000000000000000000000000",
+      "indexName": "activities",
+      "query": "Gehen",
+      "parsedQuery": "Gehen",
+      "totalPages": 1,
+      "totalResults": 4,
+      "resultsPerPage": 5,
+      "page": 0,
+      "processingTimeMs": 7,
+      "searchParamString": "query=Gehen&getRankingInfo=true&clickAnalytics=true&page=0&hitsPerPage=5",
+      "searchParameters": {
+        "getRankingInfo": true,
+        "clickAnalytics": true,
+        "hitsPerPage": "5",
+        "searchIndex": "activities",
+        "attributesToRetrieve": [
+          "type"
+        ],
+        "facetFilters": [
+          [
+            "type: ACTIVITY"
+          ],
+          [
+            "market: DE",
+            "_tags: 00000000-0000-4000-8000-00000000000d"
+          ]
+        ],
+        "tagFilters": [],
+        "optionalFilters": [
+          "alias:Gehen<score=4>"
+        ]
+      }
+    }
+  ]
+}

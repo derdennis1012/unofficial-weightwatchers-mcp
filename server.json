@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.derdennis1012/unofficial-weightwatchers-mcp",
+  "title": "Unofficial WeightWatchers MCP",
+  "description": "Unofficial MCP server for WeightWatchers (WW): daily points, food diary, food search and points calculation.",
+  "repository": {
+    "url": "https://github.com/derdennis1012/unofficial-weightwatchers-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "websiteUrl": "https://derdennis1012.github.io/unofficial-weightwatchers-mcp/",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "unofficial-weightwatchers-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "WW_REGION",
+          "description": "Domain suffix of the WeightWatchers site: de (tested). Other regions such as com or co.uk are experimental.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "de"
+        },
+        {
+          "name": "WW_EMAIL",
+          "description": "WW account e-mail. Only for unattended servers, together with WW_PASSWORD. Normally sign in once with `ww login` or the ww_login tool instead.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "WW_PASSWORD",
+          "description": "WW account password for unattended re-login on servers. Never written to disk. On a desktop prefer the system credential store (`ww login --save-password`).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "WW_HOME",
+          "description": "Config directory for the stored session. Default: ~/.weightwatchers",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "uuid": "00000000-0000-4000-8000-00000000c0de",
+  "memberId": "00000000-0000-4000-8000-00000000c0de",
+  "entryId": "00000000-0000-4000-8000-000000000006",
+  "timeOfDay": "anytime",
+  "trackedDate": "2026-12-31",
+  "eventAt": "2026-12-03T11:03:42.081Z",
+  "sourceType": "MEMBERRECIPE",
+  "_id": "c0ffee000000000000000007",
+  "versionId": "c0ffee000000000000000024",
+  "portionSize": 1
+}

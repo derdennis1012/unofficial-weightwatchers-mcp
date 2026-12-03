@@ -1,0 +1,663 @@
+{
+  "hits": [
+    {
+      "_displayName": "Lasagne-Nudeln/Lasagneblätter, trocken",
+      "_sectionName": "",
+      "objectID": "c0ffee00000000000000004d",
+      "foodEntityId": "c0ffee00000000000000004d",
+      "versionId": "c0ffee00000000000000004e",
+      "source": "WW",
+      "sourceId": 120529,
+      "gtin": [],
+      "ingredientName": "Lasagne-Nudeln/Lasagneblätter, trocken",
+      "_ingredientName": "Lasagne-Nudeln/Lasagneblätter, trocken",
+      "_subType": "",
+      "type": "Super-generic",
+      "sourceType": "WWFOOD",
+      "name": "Lasagne-Nudeln/Lasagneblätter, trocken",
+      "isZeroPoints": false,
+      "displayAsZPF": false,
+      "isPowerFood": true,
+      "isCommunityFood": false,
+      "contentCategories": [
+        {
+          "category": "Nudeln",
+          "subCategories": [
+            "Nudeln, pur"
+          ],
+          "_id": "c0ffee00000000000000004f"
+        }
+      ],
+      "contentTags": {
+        "food_season(s)": {
+          "tagType": "food_season(s)",
+          "tags": [
+            "ganzes Jahr"
+          ],
+          "_id": "c0ffee000000000000000050"
+        },
+        "food_package type": {
+          "tagType": "food_package type",
+          "tags": [
+            "n/a"
+          ],
+          "_id": "c0ffee000000000000000051"
+        },
+        "food_dietary restriction(s)": {
+          "tagType": "food_dietary restriction(s)",
+          "tags": [
+            "vegetarisch",
+            "Laktosefrei"
+          ],
+          "_id": "c0ffee000000000000000052"
+        }
+      },
+      "images": {},
+      "_tags": [
+        "ganzes Jahr",
+        "n/a"
+      ],
+      "brandName": "",
+      "customScore": 100,
+      "trackCount1M": 643,
+      "trackCount2M": 1285,
+      "trackCount3M": 1996,
+      "trackedCounts": {
+        "dec": {
+          "updatedDate": "2026-12-03T06:37:53.066Z",
+          "count": 41
+        },
+        "jan": {
+          "updatedDate": "2026-02-02T12:12:53.541Z",
+          "count": 1398
+        },
+        "feb": {
+          "updatedDate": "2026-03-01T21:15:31.407Z",
+          "count": 1175
+        },
+        "mar": {
+          "updatedDate": "2026-04-02T16:37:50.098Z",
+          "count": 940
+        },
+        "apr": {
+          "updatedDate": "2026-05-03T08:28:18.406Z",
+          "count": 802
+        },
+        "may": {
+          "updatedDate": "2026-05-31T21:14:25.916Z",
+          "count": 676
+        },
+        "jun": {
+          "updatedDate": "2026-07-01T12:32:17.808Z",
+          "count": 574
+        },
+        "jul": {
+          "updatedDate": "2026-07-31T20:04:26.031Z",
+          "count": 804
+        },
+        "aug": {
+          "updatedDate": "2026-09-01T21:35:16.546Z",
+          "count": 679
+        },
+        "sep": {
+          "updatedDate": "2026-10-01T20:35:14.621Z",
+          "count": 719
+        },
+        "oct": {
+          "updatedDate": "2026-11-01T06:44:29.806Z",
+          "count": 639
+        },
+        "nov": {
+          "updatedDate": "2026-11-30T21:39:26.263Z",
+          "count": 667
+        }
+      },
+      "dataPumpProcessDate": "2016-12-20T04:01:57.588Z",
+      "dataPumpReceiveDate": "2016-12-20T03:12:57.566Z",
+      "algoliaPumpDate": "2026-12-03T06:49:39.017Z",
+      "portions": [
+        {
+          "name": "Stück",
+          "displayWeight": true,
+          "wineId": "c0ffee000000000000000053",
+          "winePortionNameId": "c0ffee00000000000000003f",
+          "isActive": true,
+          "size": 1,
+          "weight": 20,
+          "weightType": "g",
+          "default": true,
+          "pointsPrecise": null,
+          "smartPointsPrecise": null,
+          "smartPointsPreciseOverride": null,
+          "pointsPlusCountPrecise": 1.8767,
+          "pointsPlusNoCountPrecise": 0,
+          "smartPointsCountPrecise": 2.0089,
+          "smartPointsNoCountPrecise": 0,
+          "freestyleCountPrecise": 2.0089,
+          "freestyleNoCountPrecise": 0,
+          "tier3CountPrecise": 2.0089,
+          "diabetesCountPrecise": 2.0089,
+          "diabetesPlusCountPrecise": 2.0089,
+          "maxPoints1CountPrecise": 1.9872,
+          "maxPoints2CountPrecise": 2.5348,
+          "baselineMax2CountPrecise": 2.5348,
+          "maxPointsBaselineCountPrecise": 1.9872,
+          "smartPointsBaselineCountPrecise": 2.0089,
+          "nutrition": {
+            "fat": 0.282,
+            "carbs": 14.406,
+            "carbsWithoutFiber": 14.406,
+            "fiber": 0.6480000000000001,
+            "protein": 2.424,
+            "calories": 71.07000000000001,
+            "saturatedFat": 0.06999999999999999,
+            "sugar": 0.588,
+            "addedSugar": 0,
+            "salt": 0.0175,
+            "isEstimatedSugar": false,
+            "alcohol": 0,
+            "sugarAlcohol": 0,
+            "sodium": 7,
+            "erythritol": 0
+          },
+          "aliases": [],
+          "_id": "c0ffee000000000000000054",
+          "points": null,
+          "smartPoints": null,
+          "pointsPlusCount": 2,
+          "pointsPlusNoCount": 0,
+          "smartPointsCount": 2,
+          "smartPointsNoCount": 0,
+          "freestyleCount": 2,
+          "freestyleNoCount": 0,
+          "tier3Count": 2,
+          "diabetesCount": 2,
+          "diabetesPlusCount": 2,
+          "maxPoints1Count": 2,
+          "maxPoints2Count": 3,
+          "baselineMax2Count": 3,
+          "maxPointsBaselineCount": 2,
+          "smartPointsBaselineCount": 2,
+          "_displayName": "Stück",
+          "_servingDesc": "1 Stück"
+        },
+        {
+          "name": "g",
+          "displayWeight": false,
+          "wineId": "c0ffee000000000000000055",
+          "winePortionNameId": "c0ffee000000000000000016",
+          "isActive": true,
+          "size": 100,
+          "weight": 100,
+          "weightType": "g",
+          "default": false,
+          "pointsPrecise": null,
+          "smartPointsPrecise": null,
+          "smartPointsPreciseOverride": null,
+          "pointsPlusCountPrecise": 9.3837,
+          "pointsPlusNoCountPrecise": 0,
+          "smartPointsCountPrecise": 10.0447,
+          "smartPointsNoCountPrecise": 0,
+          "freestyleCountPrecise": 10.0447,
+          "freestyleNoCountPrecise": 0,
+          "tier3CountPrecise": 10.0447,
+          "diabetesCountPrecise": 10.0447,
+          "diabetesPlusCountPrecise": 10.0447,
+          "maxPoints1CountPrecise": 9.9362,
+          "maxPoints2CountPrecise": 12.6742,
+          "baselineMax2CountPrecise": 12.6742,
+          "maxPointsBaselineCountPrecise": 9.9362,
+          "smartPointsBaselineCountPrecise": 10.0447,
+          "nutrition": {
+            "fat": 1.41,
+            "carbs": 72.03,
+            "carbsWithoutFiber": 72.03,
+            "fiber": 3.24,
+            "protein": 12.12,
+            "calories": 355.35,
+            "saturatedFat": 0.35,
+            "sugar": 2.94,
+            "addedSugar": 0,
+            "salt": 0.0875,
+            "isEstimatedSugar": false,
+            "alcohol": 0,
+            "sugarAlcohol": 0,
+            "sodium": 35,
+            "erythritol": 0
+          },
+          "aliases": [],
+          "_id": "c0ffee000000000000000056",
+          "points": null,
+          "smartPoints": null,
+          "pointsPlusCount": 9,
+          "pointsPlusNoCount": 0,
+          "smartPointsCount": 10,
+          "smartPointsNoCount": 0,
+          "freestyleCount": 10,
+          "freestyleNoCount": 0,
+          "tier3Count": 10,
+          "diabetesCount": 10,
+          "diabetesPlusCount": 10,
+          "maxPoints1Count": 10,
+          "maxPoints2Count": 13,
+          "baselineMax2Count": 13,
+          "maxPointsBaselineCount": 10,
+          "smartPointsBaselineCount": 10,
+          "_displayName": "g",
+          "_servingDesc": "100 g"
+        }
+      ],
+      "defaultPortion": {
+        "name": "Stück",
+        "displayWeight": true,
+        "wineId": "c0ffee000000000000000053",
+        "winePortionNameId": "c0ffee00000000000000003f",
+        "isActive": true,
+        "size": 1,
+        "weight": 20,
+        "weightType": "g",
+        "default": true,
+        "pointsPrecise": null,
+        "smartPointsPrecise": null,
+        "smartPointsPreciseOverride": null,
+        "pointsPlusCountPrecise": 1.8767,
+        "pointsPlusNoCountPrecise": 0,
+        "smartPointsCountPrecise": 2.0089,
+        "smartPointsNoCountPrecise": 0,
+        "freestyleCountPrecise": 2.0089,
+        "freestyleNoCountPrecise": 0,
+        "tier3CountPrecise": 2.0089,
+        "diabetesCountPrecise": 2.0089,
+        "diabetesPlusCountPrecise": 2.0089,
+        "maxPoints1CountPrecise": 1.9872,
+        "maxPoints2CountPrecise": 2.5348,
+        "baselineMax2CountPrecise": 2.5348,
+        "maxPointsBaselineCountPrecise": 1.9872,
+        "smartPointsBaselineCountPrecise": 2.0089,
+        "nutrition": {
+          "fat": 0.282,
+          "carbs": 14.406,
+          "carbsWithoutFiber": 14.406,
+          "fiber": 0.6480000000000001,
+          "protein": 2.424,
+          "calories": 71.07000000000001,
+          "saturatedFat": 0.06999999999999999,
+          "sugar": 0.588,
+          "addedSugar": 0,
+          "salt": 0.0175,
+          "isEstimatedSugar": false,
+          "alcohol": 0,
+          "sugarAlcohol": 0,
+          "sodium": 7,
+          "erythritol": 0
+        },
+        "aliases": [],
+        "_id": "c0ffee000000000000000054",
+        "points": null,
+        "smartPoints": null,
+        "pointsPlusCount": 2,
+        "pointsPlusNoCount": 0,
+        "smartPointsCount": 2,
+        "smartPointsNoCount": 0,
+        "freestyleCount": 2,
+        "freestyleNoCount": 0,
+        "tier3Count": 2,
+        "diabetesCount": 2,
+        "diabetesPlusCount": 2,
+        "maxPoints1Count": 2,
+        "maxPoints2Count": 3,
+        "baselineMax2Count": 3,
+        "maxPointsBaselineCount": 2,
+        "smartPointsBaselineCount": 2,
+        "_displayName": "Stück",
+        "_servingDesc": "1 Stück"
+      },
+      "updatedDate": 20240209,
+      "_type": "Lebensmittel",
+      "action": "update",
+      "portionName": "Stück",
+      "qty": 1,
+      "quantity": 1,
+      "weight": 20,
+      "weightType": "g",
+      "_servingDesc": "1 Stück",
+      "portionId": "c0ffee000000000000000054",
+      "_portionDisplayName": "Stück",
+      "market": "DE",
+      "alias": [
+        "kg lasagne-nudeln/lasagneblätter, trocken",
+        "g lasagne-nudeln/lasagneblätter, trocken"
+      ],
+      "isGlpApproved": false,
+      "isGlpGoToList": false,
+      "proteinGrams": 2.424,
+      "fiberGrams": 0.6480000000000001,
+      "pointsPrecise": 2.0775,
+      "smartPointsPrecise": null,
+      "pointsPlusCountPrecise": 1.8767,
+      "pointsPlusNoCountPrecise": 0,
+      "smartPointsCountPrecise": 2.0089,
+      "smartPointsNoCountPrecise": 0,
+      "freestyleCountPrecise": 2.0089,
+      "freestyleNoCountPrecise": 0,
+      "tier3CountPrecise": 2.0089,
+      "diabetesCountPrecise": 2.0089,
+      "diabetesPlusCountPrecise": 2.0089,
+      "maxPoints1CountPrecise": 1.9872,
+      "maxPoints2CountPrecise": 2.5348,
+      "baselineMax2CountPrecise": 2.5348,
+      "maxPointsBaselineCountPrecise": 1.9872,
+      "smartPointsBaselineCountPrecise": 2.0089,
+      "points": 2,
+      "smartPoints": null,
+      "pointsPlusCount": 2,
+      "pointsPlusNoCount": 0,
+      "smartPointsCount": 2,
+      "smartPointsNoCount": 0,
+      "freestyleCount": 2,
+      "freestyleNoCount": 0,
+      "tier3Count": 2,
+      "diabetesCount": 2,
+      "diabetesPlusCount": 2,
+      "maxPoints1Count": 2,
+      "maxPoints2Count": 3,
+      "baselineMax2Count": 3,
+      "maxPointsBaselineCount": 2,
+      "smartPointsBaselineCount": 2,
+      "isSearchableIngredient": {
+        "smartPoints": true,
+        "freestyle": true,
+        "tier3": true
+      },
+      "pointsInfo": {
+        "maxPoints": 2.0775,
+        "amount": {
+          "quantity": 20,
+          "unit": "g"
+        },
+        "vegetableServings": 0,
+        "glpServings": 0,
+        "maxPointsHigh": 2.0775,
+        "maxPointsLow": 2.0775,
+        "proteinGrams": 2.424,
+        "_id": "c0ffee000000000000000057",
+        "fiberGrams": 0.6480000000000001
+      },
+      "validationIssues": [],
+      "SG-NAME": "Lasagne-Nudeln/Lasagneblätter, trocken",
+      "SG-ING-NAME": "Lasagne-Nudeln/Lasagneblätter, trocken",
+      "_id": "c0ffee000000000000000058",
+      "_highlightResult": {
+        "SG-ING-NAME": {
+          "value": "<em>Lasagne</em>-Nudeln/Lasagneblätter, trocken",
+          "matchLevel": "full",
+          "fullyHighlighted": false,
+          "matchedWords": [
+            "Lasagne"
+          ]
+        }
+      },
+      "_rankingInfo": {
+        "nbTypos": 0,
+        "firstMatchedWord": 0,
+        "proximityDistance": 0,
+        "userScore": 194688,
+        "geoDistance": 0,
+        "geoPrecision": 1,
+        "nbExactWords": 0,
+        "words": 0,
+        "filters": 0
+      },
+      "glpServings": 0,
+      "vegetableServings": 0,
+      "fruitServings": 0,
+      "cornServings": 0,
+      "peaServings": 0,
+      "isZPF": false
+    },
+    {
+      "objectID": "c0ffee000000000000000059",
+      "versionId": "c0ffee00000000000000005a",
+      "source": "WW",
+      "sourceId": 266773,
+      "_displayName": "Example layered pasta bake",
+      "type": "Recipe",
+      "sourceType": "WWRECIPE",
+      "name": "Example layered pasta bake",
+      "description": "Invented description for tests.",
+      "note": "",
+      "servingSize": 4,
+      "cookTime": 45,
+      "preparationTime": 55,
+      "totalTime": 100,
+      "instructions": [],
+      "isCommunityRecipe": false,
+      "isBlended": false,
+      "contentCategories": [
+        {
+          "category": "Food & Recipes",
+          "_id": "c0ffee00000000000000005d",
+          "subCategories": [
+            "Rezepte non-featured"
+          ]
+        }
+      ],
+      "contentTags": {
+        "food_länderküchen - cuisines": {
+          "tagType": "food_länderküchen - cuisines",
+          "tags": [
+            "Italienisch"
+          ],
+          "_id": "c0ffee00000000000000005e"
+        },
+        "food_x_main ingredient": {
+          "tagType": "food_x_main ingredient",
+          "tags": [
+            "Rind",
+            "Fleisch"
+          ],
+          "_id": "c0ffee00000000000000005f"
+        },
+        "food_ernährungsvorlieben - dietary consideration": {
+          "tagType": "food_ernährungsvorlieben - dietary consideration",
+          "tags": [
+            "Ohne Meeresfrüchte",
+            "Ohne Fisch"
+          ],
+          "_id": "c0ffee000000000000000060"
+        },
+        "food_speiseart - dish type": {
+          "tagType": "food_speiseart - dish type",
+          "tags": [
+            "Aufläufe & Gratins",
+            "Basics & Grundrezepte"
+          ],
+          "_id": "c0ffee000000000000000061"
+        },
+        "food_mahlzeitart - course": {
+          "tagType": "food_mahlzeitart - course",
+          "tags": [
+            "Warme Küche",
+            "Herzhafte Hauptgerichte"
+          ],
+          "_id": "c0ffee000000000000000062"
+        },
+        "food_weitere kriterien - other": {
+          "tagType": "food_weitere kriterien - other",
+          "tags": [
+            "Familie",
+            "Einfrieren"
+          ],
+          "_id": "c0ffee000000000000000063"
+        },
+        "food_zubereitungsmethode /cooking method": {
+          "tagType": "food_zubereitungsmethode /cooking method",
+          "tags": [
+            "Aus dem Ofen"
+          ],
+          "_id": "c0ffee000000000000000064"
+        },
+        "food_recipe collections": {
+          "tagType": "food_recipe collections",
+          "tags": [
+            "Beliebteste Rezepte",
+            "Typisch italienisch"
+          ],
+          "_id": "c0ffee000000000000000065"
+        }
+      },
+      "_tags": [
+        "Italienisch",
+        "Rind"
+      ],
+      "images": {},
+      "customScore": 100,
+      "trackCount1M": 916,
+      "trackCount2M": 1937,
+      "trackCount3M": 2989,
+      "dataPumpProcessDate": "2016-12-20T03:55:45.933Z",
+      "algoliaPumpDate": "2026-12-03T07:01:38.786Z",
+      "featureStartDate": 20170911,
+      "updatedDate": 20241114,
+      "isPowerFood": false,
+      "isZeroPoints": false,
+      "difficultyLevel": "MODERATE",
+      "_type": "Rezept",
+      "_difficultyLevel": "Mittel",
+      "_servingDesc": "1 Portion(en)",
+      "_ingredients": [],
+      "market": "DE",
+      "recipeUrl": "example-pasta-bake",
+      "action": "update",
+      "alias": [],
+      "proteinGrams": 40.130500000000005,
+      "fiberGrams": 6.9074124999999995,
+      "pointsPrecise": 9,
+      "smartPointsPrecise": 10.25,
+      "pointsPlusCountPrecise": 10,
+      "pointsPlusNoCountPrecise": 3.5,
+      "smartPointsCountPrecise": 10.25,
+      "smartPointsNoCountPrecise": 4.5,
+      "freestyleCountPrecise": 10.25,
+      "freestyleNoCountPrecise": 4.5,
+      "tier3CountPrecise": 10.25,
+      "diabetesCountPrecise": 13.5,
+      "diabetesPlusCountPrecise": 13.5,
+      "maxPoints1CountPrecise": 12.5,
+      "maxPoints2CountPrecise": 15.5,
+      "baselineMax2CountPrecise": 15.5,
+      "maxPointsBaselineCountPrecise": 12.5,
+      "smartPointsBaselineCountPrecise": 13.5,
+      "points": 9,
+      "smartPoints": 10,
+      "pointsPlusCount": 10,
+      "pointsPlusNoCount": 4,
+      "smartPointsCount": 10,
+      "smartPointsNoCount": 5,
+      "freestyleCount": 10,
+      "freestyleNoCount": 5,
+      "tier3Count": 10,
+      "diabetesCount": 14,
+      "diabetesPlusCount": 14,
+      "maxPoints1Count": 13,
+      "maxPoints2Count": 16,
+      "baselineMax2Count": 16,
+      "maxPointsBaselineCount": 13,
+      "smartPointsBaselineCount": 14,
+      "isSearchableIngredient": {
+        "smartPoints": true,
+        "freestyle": true,
+        "tier3": true
+      },
+      "pointsInfo": {
+        "subItems": {
+          "servingSize": 4,
+          "subItemsForTotalServings": [
+            {
+              "maxPoints": 0.3927,
+              "zpfComp": {
+                "vegetable": 1
+              }
+            },
+            {
+              "maxPoints": 2.8962,
+              "zpfComp": {
+                "vegetable": 1
+              }
+            }
+          ]
+        },
+        "maxPoints": 13.25,
+        "zpfComp": {
+          "vegetable": 0.15089999999999998,
+          "leanMeat": 0.1698
+        },
+        "vegetableServings": 3.13,
+        "glpServings": 3.13,
+        "maxPointsHigh": 11.25,
+        "maxPointsLow": 11.25,
+        "proteinGrams": 40.130500000000005,
+        "_id": "c0ffee00000000000000006c",
+        "fiberGrams": 6.9074124999999995
+      },
+      "validationIssues": [],
+      "_id": "c0ffee00000000000000006d",
+      "glpServings": 3.13,
+      "vegetableServings": 3.13,
+      "fruitServings": 0,
+      "cornServings": 0,
+      "peaServings": 0
+    }
+  ],
+  "nbHits": 272,
+  "page": 0,
+  "nbPages": 14,
+  "hitsPerPage": 20,
+  "exhaustiveNbHits": true,
+  "exhaustiveTypo": true,
+  "exhaustive": {
+    "nbHits": true,
+    "typo": true
+  },
+  "query": "pasta bake",
+  "params": "query=pasta%20bake",
+  "queryID": "00000000000000000000000000000000",
+  "serverUsed": "opensearch",
+  "indexUsed": "food-v2-global",
+  "parsedQuery": "Lasagne",
+  "timeoutCounts": false,
+  "timeoutHits": false,
+  "renderingContent": {},
+  "processingTimeMS": 20,
+  "processingTimingsMS": {
+    "_request": {
+      "roundTrip": 20
+    },
+    "total": 20
+  },
+  "serverTimeMS": 20,
+  "analytics": [
+    {
+      "uuid": "00000000-0000-4000-8000-00000000c0de",
+      "searchId": "00000000-0000-4000-8000-00000000000e",
+      "queryId": "00000000000000000000000000000000",
+      "indexName": "food-v2-global",
+      "query": "Lasagne",
+      "parsedQuery": "Lasagne",
+      "totalPages": 14,
+      "totalResults": 272,
+      "resultsPerPage": 20,
+      "page": 0,
+      "processingTimeMs": 20,
+      "searchParamString": "query=Lasagne&getRankingInfo=true&clickAnalytics=true&page=0&hitsPerPage=20&facetFilters=%5B%5B%22market%3A%20DE%22%5D%5D&userToken=00000000-0000-4000-8000-00000000c0de",
+      "searchParameters": {
+        "size": "5",
+        "facetFilters": [
+          [
+            "market: DE"
+          ]
+        ]
+      }
+    }
+  ]
+}

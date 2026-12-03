@@ -1,0 +1,11 @@
+{
+  "weighInDay": "Monday",
+  "weightGoal": 65,
+  "units": "kgs",
+  "timezone": "+01:00",
+  "additionalSettings": {
+    "example-key": "example-value"
+  },
+  "weightStart": 72,
+  "weightStartDate": "2026-01-05"
+}

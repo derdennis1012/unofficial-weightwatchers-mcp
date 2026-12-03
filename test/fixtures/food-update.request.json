@@ -1,0 +1,24 @@
+{
+  "name": "zz-mcp-test Lebensmittel 1 geaendert",
+  "_id": "c0ffee000000000000000026",
+  "versionId": "c0ffee000000000000000028",
+  "portions": [
+    {
+      "name": "Stück",
+      "default": true,
+      "isActive": true,
+      "size": 1,
+      "nutrition": {
+        "calories": 120,
+        "protein": 10,
+        "fat": 2,
+        "saturatedFat": 1,
+        "carbs": 15,
+        "sugar": 3,
+        "addedSugar": 0,
+        "fiber": 4,
+        "salt": 0.2
+      }
+    }
+  ]
+}

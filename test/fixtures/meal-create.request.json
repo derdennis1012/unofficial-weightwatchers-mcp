@@ -1,0 +1,23 @@
+{
+  "name": "zz-mcp-test Mahlzeit 1",
+  "description": "",
+  "note": "",
+  "items": [
+    {
+      "itemSequence": 0,
+      "itemId": "c0ffee000000000000000004",
+      "itemVersionId": "c0ffee000000000000000005",
+      "itemType": "WWFOOD",
+      "portionId": "c0ffee000000000000000006",
+      "quantity": 200
+    },
+    {
+      "itemSequence": 1,
+      "itemId": "c0ffee00000000000000002d",
+      "itemVersionId": "c0ffee00000000000000002e",
+      "itemType": "WWFOOD",
+      "portionId": "c0ffee00000000000000002f",
+      "quantity": 2
+    }
+  ]
+}

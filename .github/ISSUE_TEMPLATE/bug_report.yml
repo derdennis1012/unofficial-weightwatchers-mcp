@@ -1,0 +1,66 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste tokens, passwords, `auth.json` content, Authorization headers, cURL commands or HAR files.** They give access to your WeightWatchers account. Redact member IDs, e-mail addresses and health values (weight, points, diary entries).
+        If this is a security problem, use [private vulnerability reporting](https://github.com/derdennis1012/unofficial-weightwatchers-mcp/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead? Include the exact command or tool call and the full error message.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: How are you using it?
+      options:
+        - MCP server
+        - CLI (ww)
+        - Library
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client (if applicable)
+      placeholder: Claude Desktop, Claude Code, Cursor, VS Code, ...
+  - type: input
+    id: region
+    attributes:
+      label: Region (WW_REGION)
+      description: de is the tested region. Others are experimental.
+      placeholder: de
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `ww status`
+      description: Redact anything personal first. It never contains the token or password itself, but check before posting.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: 0.1.0 or a commit hash
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Node.js version and operating system
+      placeholder: Node 22.11, macOS 15 / Windows 11 / Ubuntu 24.04
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I removed all tokens, passwords and personal data from this report
+          required: true

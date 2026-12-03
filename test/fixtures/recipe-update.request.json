@@ -1,0 +1,32 @@
+{
+  "name": "zz-mcp-test Rezept 1 geaendert",
+  "description": "",
+  "servingSize": 4,
+  "isBlended": false,
+  "cookTime": 5,
+  "preparationTime": 10,
+  "instructions": [
+    {
+      "sequenceId": 1,
+      "instruction": "zz-mcp-test Schritt 1"
+    }
+  ],
+  "ingredients": [
+    {
+      "itemId": "c0ffee000000000000000001",
+      "itemVersionId": "c0ffee000000000000000002",
+      "itemType": "WWFOOD",
+      "portionId": "c0ffee000000000000000003",
+      "quantity": 40,
+      "itemSequence": 0
+    },
+    {
+      "itemId": "c0ffee000000000000000004",
+      "itemVersionId": "c0ffee000000000000000005",
+      "itemType": "WWFOOD",
+      "portionId": "c0ffee000000000000000006",
+      "quantity": 400,
+      "itemSequence": 1
+    }
+  ]
+}

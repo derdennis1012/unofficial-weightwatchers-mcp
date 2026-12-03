@@ -1,0 +1,13 @@
+{
+  "message": "Weight Status",
+  "status": "WEIGHT_STATUS",
+  "value": {
+    "units": "kgs",
+    "start": -2,
+    "sinceLastWeighIn": -0.5,
+    "current": {
+      "weight": 70.0,
+      "date": "2026-01-12"
+    }
+  }
+}

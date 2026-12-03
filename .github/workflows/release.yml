@@ -1,0 +1,120 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - name: Tag matches package.json version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version v${version}" >&2
+            exit 1
+          fi
+      - run: npm run check
+      - run: npm audit --omit=dev --audit-level=high
+
+  github-release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Create GitHub release with generated notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" --verify-tag --generate-notes --title "${GITHUB_REF_NAME}"
+
+  # Claude Desktop extension: packs the .mcpb bundle and attaches it to the release.
+  mcpb-bundle:
+    needs: github-release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run mcpb:pack
+      - name: Attach bundle to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          cp "dist/unofficial-weightwatchers-mcp-${version}.mcpb" dist/unofficial-weightwatchers-mcp.mcpb
+          gh release upload "${GITHUB_REF_NAME}" "dist/unofficial-weightwatchers-mcp-${version}.mcpb" dist/unofficial-weightwatchers-mcp.mcpb --clobber
+
+  # Off by default. Enable with the repository variable NPM_PUBLISH=true. Publishes through npm
+  # trusted publishing (OIDC, no token); the package trusts this workflow file on npmjs.com.
+  # Runs in the "npm" environment: set Required reviewers on it (see CONTRIBUTING.md, Releasing).
+  npm-publish:
+    needs: verify
+    if: vars.NPM_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11.6.2 # trusted publishing needs npm >= 11.5.1; pinned, not @latest
+      - run: npm ci --ignore-scripts
+      - run: npm publish --provenance --access public
+
+  # Lists the release in the official MCP registry (registry.modelcontextprotocol.io). The registry
+  # checks that the npm package of this version exists, so the job waits until npm serves it
+  # (a publish can sit in npm's approval queue for a while). Login uses GitHub OIDC, no secret.
+  mcp-registry:
+    needs: npm-publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Wait until npm serves this version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          for i in $(seq 1 330); do
+            if [ "$(npm view "unofficial-weightwatchers-mcp@${version}" version 2>/dev/null)" = "${version}" ]; then
+              echo "npm has ${version}"; exit 0
+            fi
+            sleep 60
+          done
+          echo "npm never served ${version}; run the 'MCP registry' workflow by hand once it does" >&2
+          exit 1
+      - name: Install mcp-publisher (pinned version, checked against its sha256)
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.21
+          MCP_PUBLISHER_SHA256: ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59
+        run: |
+          curl -fsSL -o mcp-publisher.tar.gz "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${MCP_PUBLISHER_SHA256}  mcp-publisher.tar.gz" | sha256sum -c -
+          tar xzf mcp-publisher.tar.gz mcp-publisher
+          rm mcp-publisher.tar.gz
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish

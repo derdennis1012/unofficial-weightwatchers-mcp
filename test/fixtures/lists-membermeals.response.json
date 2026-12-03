@@ -1,0 +1,290 @@
+{
+  "totalHits": 1,
+  "hits": [
+    {
+      "_id": "c0ffee000000000000000030",
+      "market": "DE",
+      "memberId": "00000000-0000-4000-8000-00000000c0de",
+      "uuid": "00000000-0000-4000-8000-00000000c0de",
+      "sourceType": "MEMBERMEAL",
+      "isActive": true,
+      "note": "",
+      "pointsInfo": {
+        "subItems": {
+          "subItemsForTotalServings": [
+            {
+              "subItemsForTotalServings": [
+                {
+                  "maxPoints": 3.3744
+                }
+              ]
+            }
+          ]
+        },
+        "maxPoints": 3,
+        "vegetableServings": 0,
+        "glpServings": 0,
+        "maxPointsHigh": 3,
+        "maxPointsLow": 3,
+        "proteinGrams": 10.47,
+        "fiberGrams": 0,
+        "_id": "c0ffee000000000000000040"
+      },
+      "images": [],
+      "createdDate": "2026-12-03T11:12:36.227Z",
+      "updatedDate": "2026-12-03T11:12:42.408Z",
+      "__v": 0,
+      "foodEntityId": "c0ffee000000000000000032",
+      "versionId": "c0ffee000000000000000041",
+      "name": "zz-mcp-test Mahlzeit 1 geaendert",
+      "description": "",
+      "points": 3,
+      "pointsPrecise": 3,
+      "smartPointsCountPrecise": 4,
+      "smartPointsNoCountPrecise": 0,
+      "pointsPlusCountPrecise": 3,
+      "pointsPlusNoCountPrecise": 0,
+      "freestyleCountPrecise": 4,
+      "freestyleNoCountPrecise": 0,
+      "tier3CountPrecise": 4,
+      "diabetesCountPrecise": 4,
+      "diabetesPlusCountPrecise": 4,
+      "maxPoints1CountPrecise": 3,
+      "maxPoints2CountPrecise": 5,
+      "baselineMax2CountPrecise": 5,
+      "maxPointsBaselineCountPrecise": 3,
+      "smartPointsBaselineCountPrecise": 4,
+      "smartPoints": 0,
+      "smartPointsPrecise": 0,
+      "items": [
+        {
+          "itemId": "c0ffee000000000000000004",
+          "itemSequence": 0,
+          "itemVersionId": "c0ffee000000000000000005",
+          "itemType": "WWFOOD",
+          "portionId": "c0ffee000000000000000006",
+          "quantity": 300,
+          "points": 3,
+          "smartPoints": 4,
+          "pointsPlusCountPrecise": 2.7447,
+          "pointsPlusNoCountPrecise": 0,
+          "smartPointsCountPrecise": 4.2111,
+          "smartPointsNoCountPrecise": 0,
+          "freestyleCountPrecise": 4.2111,
+          "freestyleNoCountPrecise": 0,
+          "tier3CountPrecise": 4.2111,
+          "diabetesCountPrecise": 4.2111,
+          "diabetesPlusCountPrecise": 4.2111,
+          "maxPoints1CountPrecise": 3.3744,
+          "maxPoints2CountPrecise": 4.893,
+          "baselineMax2CountPrecise": 4.893,
+          "maxPointsBaselineCountPrecise": 3.3744,
+          "smartPointsBaselineCountPrecise": 4.2111,
+          "itemDetail": {
+            "_id": "c0ffee000000000000000004",
+            "__v": 0,
+            "brandName": "",
+            "contentCategories": [
+              {
+                "category": "Milch, Milchprodukte & Milchersatzprodukte",
+                "subCategories": [
+                  "Milch & Milchgetränke"
+                ],
+                "_id": "c0ffee000000000000000017"
+              }
+            ],
+            "contentTags": [
+              {
+                "tagType": "food_season(s)",
+                "tags": [
+                  "ganzes Jahr"
+                ],
+                "_id": "c0ffee000000000000000018"
+              },
+              {
+                "tagType": "food_package type",
+                "tags": [
+                  "n/a"
+                ],
+                "_id": "c0ffee000000000000000019"
+              },
+              {
+                "tagType": "food_dietary restriction(s)",
+                "tags": [
+                  "vegetarisch",
+                  "Glutenfrei"
+                ],
+                "_id": "c0ffee00000000000000001a"
+              }
+            ],
+            "createdDate": "2015-10-13T21:27:47.332Z",
+            "dataPumpProcessDate": "2016-12-20T04:01:52.952Z",
+            "dataPumpReceiveDate": "2016-12-20T03:12:57.256Z",
+            "foodEntityId": "c0ffee00000000000000001b",
+            "foodType": "SUPER-GENERIC",
+            "gtin": [],
+            "images": [
+              {
+                "url": "https://example.test/image.jpg",
+                "altTag": "Milch",
+                "width": 50,
+                "height": 50,
+                "imageType": "SMALL",
+                "_id": "c0ffee00000000000000001c"
+              },
+              {
+                "url": "https://example.test/image.jpg",
+                "altTag": "Milch",
+                "width": 117,
+                "height": 133,
+                "imageType": "MEDIUM",
+                "_id": "c0ffee00000000000000001d"
+              },
+              {
+                "url": "https://example.test/image.jpg",
+                "altTag": "Milch",
+                "width": 216,
+                "height": 216,
+                "imageType": "LARGE",
+                "_id": "c0ffee00000000000000001e"
+              }
+            ],
+            "isActive": true,
+            "isSearchable": true,
+            "manufacturer": {
+              "id": null,
+              "name": "",
+              "brandId": null
+            },
+            "market": "DE",
+            "sourceId": 120506,
+            "sourceType": "WWFOOD",
+            "updatedDate": "2023-11-15T06:14:24.532Z",
+            "wineId": "c0ffee00000000000000001f",
+            "pointsInfo": {
+              "maxPoints": 1.1248,
+              "amount": {
+                "quantity": 100,
+                "unit": "ml"
+              },
+              "vegetableServings": 0,
+              "glpServings": 0,
+              "maxPointsHigh": 1.1248,
+              "maxPointsLow": 1.1248,
+              "proteinGrams": 3.49,
+              "_id": "c0ffee000000000000000020",
+              "fiberGrams": 0
+            },
+            "displayAsZPF": false,
+            "isGlpApproved": false,
+            "isGlpGoToList": false,
+            "searchableIn": [
+              "TRACKING",
+              "RECIPE_BUILDER",
+              "MEAL_BUILDER"
+            ],
+            "canonicalIds": [
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "versionId": "c0ffee000000000000000005",
+            "name": "Milch, entrahmt, 0,3 % Fett",
+            "ingredientName": "Milch, entrahmt, 0,3 % Fett",
+            "portions": [
+              {
+                "name": "ml",
+                "displayWeight": false,
+                "wineId": "c0ffee000000000000000021",
+                "winePortionNameId": "c0ffee000000000000000022",
+                "isActive": true,
+                "size": 100,
+                "weight": 100,
+                "weightType": "ml",
+                "default": true,
+                "pointsPrecise": 1.1248,
+                "smartPointsPrecise": null,
+                "smartPointsPreciseOverride": null,
+                "pointsPlusCountPrecise": 0.9149,
+                "pointsPlusNoCountPrecise": 0,
+                "smartPointsCountPrecise": 1.4037,
+                "smartPointsNoCountPrecise": 0,
+                "freestyleCountPrecise": 1.4037,
+                "freestyleNoCountPrecise": 0,
+                "tier3CountPrecise": 1.4037,
+                "diabetesCountPrecise": 1.4037,
+                "diabetesPlusCountPrecise": 1.4037,
+                "maxPoints1CountPrecise": 1.1248,
+                "maxPoints2CountPrecise": 1.631,
+                "baselineMax2CountPrecise": 1.631,
+                "maxPointsBaselineCountPrecise": 1.1248,
+                "smartPointsBaselineCountPrecise": 1.4037,
+                "nutrition": {
+                  "fat": 0.21,
+                  "carbs": 4.99,
+                  "carbsWithoutFiber": 4.99,
+                  "fiber": 0,
+                  "protein": 3.49,
+                  "calories": 36.18,
+                  "saturatedFat": 0.15,
+                  "sugar": 4.99,
+                  "addedSugar": 0,
+                  "salt": 0.125,
+                  "isEstimatedSugar": false,
+                  "alcohol": 0,
+                  "sugarAlcohol": 0,
+                  "sodium": 50,
+                  "erythritol": 0
+                },
+                "aliases": [],
+                "_id": "c0ffee000000000000000006",
+                "points": 1,
+                "smartPoints": null,
+                "_displayName": "ml",
+                "_servingDesc": "100 ml",
+                "proteinGrams": 3.49,
+                "vegetableServings": 0,
+                "glpServings": 0,
+                "fiberGrams": 0
+              }
+            ],
+            "isZeroPoints": false,
+            "isPowerFood": true,
+            "isCommunityFood": false,
+            "versionCreatedDate": "2023-11-15T06:14:24.532Z",
+            "_displayName": "Milch, entrahmt, 0,3 % Fett",
+            "_sectionName": "",
+            "_ingredientName": "Milch, entrahmt, 0,3 % Fett",
+            "_subType": "",
+            "proteinGrams": 3.49,
+            "validationIssues": [],
+            "pointsPrecise": 1.1248,
+            "points": 1,
+            "vegetableServings": 0,
+            "glpServings": 0,
+            "fiberGrams": 0
+          },
+          "portionName": null,
+          "pointsPrecise": 3.3744,
+          "vegetableServings": 0,
+          "glpServings": 0,
+          "proteinGrams": 10.47,
+          "fiberGrams": 0
+        }
+      ],
+      "isCommunityMeal": false,
+      "communityPublishedDate": "2026-12-03T11:12:42.405Z",
+      "versionCreatedDate": "2026-12-03T11:12:42.405Z",
+      "versionUpdatedDate": "2026-12-03T11:12:42.405Z",
+      "hasExpressItem": false,
+      "_displayName": "Zz-mcp-test Mahlzeit 1 geaendert",
+      "favoriteEntryId": null,
+      "isFavorite": false,
+      "validationIssues": [],
+      "vegetableServings": 0,
+      "glpServings": 0,
+      "proteinGrams": 10.47,
+      "fiberGrams": 0
+    }
+  ],
+  "limit": 750,
+  "offset": 0
+}

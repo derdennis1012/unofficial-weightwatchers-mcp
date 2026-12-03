@@ -1,0 +1,60 @@
+{
+  "metrics": {
+    "minutes": {
+      "weeklyValue": 30,
+      "dailyValues": {
+        "2026-12-03": 30,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 0,
+        "2026-12-08": 0,
+        "2026-12-09": 0
+      }
+    },
+    "steps": {
+      "weeklyValue": 0,
+      "dailyValues": {
+        "2026-12-03": 0,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 0,
+        "2026-12-08": 0,
+        "2026-12-09": 0
+      }
+    },
+    "points": {
+      "weeklyValue": 3,
+      "dailyValues": {
+        "2026-12-03": 3,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 0,
+        "2026-12-08": 0,
+        "2026-12-09": 0
+      }
+    }
+  },
+  "exercises": [
+    {
+      "id": "00000000-0000-4000-8000-00000000000a",
+      "name": "Bergauf gehen",
+      "minutes": 30,
+      "steps": 0,
+      "calories": 0,
+      "trackDate": "2026-12-03",
+      "trackTime": "06:00:00",
+      "points": 3,
+      "activityId": "00000000-0000-4000-8000-000000000009",
+      "providerId": "cmx",
+      "providerSource": null,
+      "isSteps": false,
+      "descriptor": "mittlere Intensität",
+      "category": "endurance",
+      "isGlpApproved": false,
+      "isEditable": true
+    }
+  ]
+}

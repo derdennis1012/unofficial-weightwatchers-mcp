@@ -1,0 +1,50 @@
+{
+  "manifest_version": "0.3",
+  "name": "unofficial-weightwatchers-mcp",
+  "display_name": "WeightWatchers (unofficial)",
+  "version": "0.0.0",
+  "description": "Unofficial WeightWatchers (WW) connector: daily points, food diary, food search and points calculation from Claude.",
+  "long_description": "Unofficial connector for WeightWatchers (WW). Ask Claude how many points you have left today, what you tracked, to find a food in the WW catalogue, to calculate points from nutrition values, or to add and remove diary entries.\n\nSetup: install the extension, then ask Claude to \"log in to WeightWatchers\". Claude opens a page on your computer where you type your WW e-mail and password; they go only to WeightWatchers. The session is stored on this computer only (~/.weightwatchers/auth.json, mode 600). The password is stored only if you tick the box on that page, and then in the system credential store, never in a file.\n\nUnofficial project, not affiliated with or endorsed by WW International. It uses a private API that can change at any time and may violate the WW terms. Tools that add or remove diary entries change your real tracking data.\n\nData flow: the extension has no server and no telemetry; its requests go only to WW. Tool results (points, weight, diary entries) are passed to the AI assistant you use and are processed by its provider. Not medical advice.",
+  "author": {
+    "name": "Dennis Bölling",
+    "url": "https://qadsoft.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/derdennis1012/unofficial-weightwatchers-mcp.git"
+  },
+  "homepage": "https://github.com/derdennis1012/unofficial-weightwatchers-mcp",
+  "documentation": "https://github.com/derdennis1012/unofficial-weightwatchers-mcp#readme",
+  "support": "https://github.com/derdennis1012/unofficial-weightwatchers-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "src/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/src/index.js"],
+      "env": {
+        "WW_REGION": "${user_config.region}"
+      }
+    }
+  },
+  "user_config": {
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "Domain suffix of your WeightWatchers site: de for weightwatchers.de (tested). Other regions such as com or co.uk are experimental.",
+      "default": "de",
+      "required": false
+    }
+  },
+  "tools": [],
+  "tools_generated": false,
+  "keywords": ["weightwatchers", "ww", "points", "food-tracking", "nutrition"],
+  "license": "MIT",
+  "privacy_policies": ["https://github.com/derdennis1012/unofficial-weightwatchers-mcp/blob/main/SECURITY.md"],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=20.0.0" }
+  }
+}

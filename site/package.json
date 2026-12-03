@@ -1,0 +1,13 @@
+{
+  "name": "unofficial-weightwatchers-mcp-site",
+  "private": true,
+  "type": "module",
+  "description": "Project website for unofficial-weightwatchers-mcp (GitHub Pages)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

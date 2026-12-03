@@ -1,0 +1,20 @@
+[
+  {
+    "weight": 70.0,
+    "notes": "example-notes",
+    "units": "kgs",
+    "id": "00000000-0000-4000-8000-00000000000f",
+    "eventAt": "2026-01-12T07:10:00.000Z",
+    "weighDate": "2026-01-12",
+    "source": "example-source"
+  },
+  {
+    "weight": 70.5,
+    "notes": "example-notes",
+    "units": "kgs",
+    "id": "00000000-0000-4000-8000-000000000010",
+    "eventAt": "2026-01-05T07:05:00.000Z",
+    "weighDate": "2026-01-05",
+    "source": "example-source"
+  }
+]

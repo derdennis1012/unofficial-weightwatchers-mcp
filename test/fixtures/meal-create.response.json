@@ -1,0 +1,630 @@
+{
+  "_id": "c0ffee000000000000000030",
+  "market": "DE",
+  "memberId": "00000000-0000-4000-8000-00000000c0de",
+  "uuid": "00000000-0000-4000-8000-00000000c0de",
+  "sourceType": "MEMBERMEAL",
+  "isActive": true,
+  "note": "",
+  "pointsInfo": {
+    "subItems": {
+      "subItemsForTotalServings": [
+        {
+          "subItemsForTotalServings": [
+            {
+              "maxPoints": 2.2496
+            }
+          ]
+        },
+        {
+          "subItemsForTotalServings": [
+            {
+              "maxPoints": 5.9148,
+              "zpfComp": {
+                "egg": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "maxPoints": 8,
+    "zpfComp": {
+      "egg": 0.75
+    },
+    "vegetableServings": 0,
+    "glpServings": 0,
+    "maxPointsHigh": 8,
+    "maxPointsLow": 2,
+    "proteinGrams": 22.58,
+    "fiberGrams": 0,
+    "_id": "c0ffee000000000000000031"
+  },
+  "images": [],
+  "createdDate": "2026-12-03T11:12:36.227Z",
+  "updatedDate": "2026-12-03T11:12:36.227Z",
+  "foodEntityId": "c0ffee000000000000000032",
+  "sourceId": 0,
+  "versionId": "c0ffee000000000000000033",
+  "name": "zz-mcp-test Mahlzeit 1",
+  "description": "",
+  "points": 2,
+  "pointsPrecise": 2,
+  "smartPointsCountPrecise": 8,
+  "smartPointsNoCountPrecise": 0,
+  "pointsPlusCountPrecise": 7,
+  "pointsPlusNoCountPrecise": 0,
+  "freestyleCountPrecise": 3,
+  "freestyleNoCountPrecise": 0,
+  "tier3CountPrecise": 3,
+  "diabetesCountPrecise": 8,
+  "diabetesPlusCountPrecise": 8,
+  "maxPoints1CountPrecise": 8,
+  "maxPoints2CountPrecise": 12,
+  "baselineMax2CountPrecise": 12,
+  "maxPointsBaselineCountPrecise": 8,
+  "smartPointsBaselineCountPrecise": 8,
+  "smartPoints": 0,
+  "smartPointsPrecise": 0,
+  "isCommunityMeal": false,
+  "communityPublishedDate": "2026-12-03T11:12:36.226Z",
+  "versionCreatedDate": "2026-12-03T11:12:36.226Z",
+  "versionUpdatedDate": "2026-12-03T11:12:36.226Z",
+  "hasExpressItem": false,
+  "_displayName": "zz-mcp-test Mahlzeit 1",
+  "items": [
+    {
+      "itemId": "c0ffee000000000000000004",
+      "itemSequence": 0,
+      "itemVersionId": "c0ffee000000000000000005",
+      "itemType": "WWFOOD",
+      "portionId": "c0ffee000000000000000006",
+      "quantity": 200,
+      "points": 2,
+      "smartPoints": 3,
+      "pointsPlusCountPrecise": 1.8298,
+      "pointsPlusNoCountPrecise": 0,
+      "smartPointsCountPrecise": 2.8074,
+      "smartPointsNoCountPrecise": 0,
+      "freestyleCountPrecise": 2.8074,
+      "freestyleNoCountPrecise": 0,
+      "tier3CountPrecise": 2.8074,
+      "diabetesCountPrecise": 2.8074,
+      "diabetesPlusCountPrecise": 2.8074,
+      "maxPoints1CountPrecise": 2.2496,
+      "maxPoints2CountPrecise": 3.262,
+      "baselineMax2CountPrecise": 3.262,
+      "maxPointsBaselineCountPrecise": 2.2496,
+      "smartPointsBaselineCountPrecise": 2.8074,
+      "itemDetail": {
+        "_id": "c0ffee000000000000000004",
+        "__v": 0,
+        "brandName": "",
+        "contentCategories": [
+          {
+            "category": "Milch, Milchprodukte & Milchersatzprodukte",
+            "subCategories": [
+              "Milch & Milchgetränke"
+            ],
+            "_id": "c0ffee000000000000000017"
+          }
+        ],
+        "contentTags": [
+          {
+            "tagType": "food_season(s)",
+            "tags": [
+              "ganzes Jahr"
+            ],
+            "_id": "c0ffee000000000000000018"
+          },
+          {
+            "tagType": "food_package type",
+            "tags": [
+              "n/a"
+            ],
+            "_id": "c0ffee000000000000000019"
+          },
+          {
+            "tagType": "food_dietary restriction(s)",
+            "tags": [
+              "vegetarisch",
+              "Glutenfrei"
+            ],
+            "_id": "c0ffee00000000000000001a"
+          }
+        ],
+        "createdDate": "2015-10-13T21:27:47.332Z",
+        "dataPumpProcessDate": "2016-12-20T04:01:52.952Z",
+        "dataPumpReceiveDate": "2016-12-20T03:12:57.256Z",
+        "foodEntityId": "c0ffee00000000000000001b",
+        "foodType": "SUPER-GENERIC",
+        "gtin": [],
+        "images": [
+          {
+            "url": "https://example.test/image.jpg",
+            "altTag": "Milch",
+            "width": 50,
+            "height": 50,
+            "imageType": "SMALL",
+            "_id": "c0ffee00000000000000001c"
+          },
+          {
+            "url": "https://example.test/image.jpg",
+            "altTag": "Milch",
+            "width": 117,
+            "height": 133,
+            "imageType": "MEDIUM",
+            "_id": "c0ffee00000000000000001d"
+          },
+          {
+            "url": "https://example.test/image.jpg",
+            "altTag": "Milch",
+            "width": 216,
+            "height": 216,
+            "imageType": "LARGE",
+            "_id": "c0ffee00000000000000001e"
+          }
+        ],
+        "isActive": true,
+        "isSearchable": true,
+        "manufacturer": {
+          "id": null,
+          "name": "",
+          "brandId": null
+        },
+        "market": "DE",
+        "sourceId": 120506,
+        "sourceType": "WWFOOD",
+        "trackCount12M": 0,
+        "trackCount1M": 0,
+        "trackCount2M": 0,
+        "trackCount3M": 0,
+        "updatedDate": "2023-11-15T06:14:24.532Z",
+        "trackedCounts": {
+          "dec": {
+            "updatedDate": "2026-12-03T11:06:14.894Z",
+            "count": 1362
+          },
+          "nov": {
+            "updatedDate": "2026-12-02T21:32:38.531Z",
+            "count": 17081
+          },
+          "sep": {
+            "updatedDate": "2026-10-04T18:38:04.324Z",
+            "count": 20164
+          },
+          "jan": {
+            "updatedDate": "2026-03-04T17:55:40.970Z",
+            "count": 41600
+          },
+          "feb": {
+            "updatedDate": "2026-03-08T00:08:03.735Z",
+            "count": 35662
+          },
+          "mar": {
+            "updatedDate": "2026-05-07T04:51:04.238Z",
+            "count": 34737
+          },
+          "apr": {
+            "updatedDate": "2026-07-06T07:09:59.290Z",
+            "count": 28494
+          },
+          "may": {
+            "updatedDate": "2026-07-06T08:26:00.781Z",
+            "count": 26229
+          },
+          "aug": {
+            "updatedDate": "2026-09-02T10:19:38.765Z",
+            "count": 21065
+          },
+          "jun": {
+            "updatedDate": "2026-07-09T16:56:46.666Z",
+            "count": 23845
+          },
+          "jul": {
+            "updatedDate": "2026-08-02T20:06:32.614Z",
+            "count": 22149
+          },
+          "oct": {
+            "updatedDate": "2026-11-05T15:55:27.846Z",
+            "count": 19227
+          }
+        },
+        "wineId": "c0ffee00000000000000001f",
+        "pointsInfo": {
+          "maxPoints": 1.1248,
+          "amount": {
+            "quantity": 100,
+            "unit": "ml"
+          },
+          "vegetableServings": 0,
+          "glpServings": 0,
+          "maxPointsHigh": 1.1248,
+          "maxPointsLow": 1.1248,
+          "proteinGrams": 3.49,
+          "_id": "c0ffee000000000000000020",
+          "fiberGrams": 0
+        },
+        "displayAsZPF": false,
+        "isGlpApproved": false,
+        "isGlpGoToList": false,
+        "searchableIn": [
+          "TRACKING",
+          "RECIPE_BUILDER",
+          "MEAL_BUILDER"
+        ],
+        "canonicalIds": [
+          "00000000-0000-4000-8000-000000000002"
+        ],
+        "versionId": "c0ffee000000000000000005",
+        "name": "Milch, entrahmt, 0,3 % Fett",
+        "ingredientName": "Milch, entrahmt, 0,3 % Fett",
+        "portions": [
+          {
+            "name": "ml",
+            "displayWeight": false,
+            "wineId": "c0ffee000000000000000021",
+            "winePortionNameId": "c0ffee000000000000000022",
+            "isActive": true,
+            "size": 100,
+            "weight": 100,
+            "weightType": "ml",
+            "default": true,
+            "pointsPrecise": 1.1248,
+            "smartPointsPrecise": null,
+            "smartPointsPreciseOverride": null,
+            "pointsPlusCountPrecise": 0.9149,
+            "pointsPlusNoCountPrecise": 0,
+            "smartPointsCountPrecise": 1.4037,
+            "smartPointsNoCountPrecise": 0,
+            "freestyleCountPrecise": 1.4037,
+            "freestyleNoCountPrecise": 0,
+            "tier3CountPrecise": 1.4037,
+            "diabetesCountPrecise": 1.4037,
+            "diabetesPlusCountPrecise": 1.4037,
+            "maxPoints1CountPrecise": 1.1248,
+            "maxPoints2CountPrecise": 1.631,
+            "baselineMax2CountPrecise": 1.631,
+            "maxPointsBaselineCountPrecise": 1.1248,
+            "smartPointsBaselineCountPrecise": 1.4037,
+            "nutrition": {
+              "fat": 0.21,
+              "carbs": 4.99,
+              "carbsWithoutFiber": 4.99,
+              "fiber": 0,
+              "protein": 3.49,
+              "calories": 36.18,
+              "saturatedFat": 0.15,
+              "sugar": 4.99,
+              "addedSugar": 0,
+              "salt": 0.125,
+              "isEstimatedSugar": false,
+              "alcohol": 0,
+              "sugarAlcohol": 0,
+              "sodium": 50,
+              "erythritol": 0
+            },
+            "aliases": [],
+            "_id": "c0ffee000000000000000006",
+            "points": 1,
+            "smartPoints": null,
+            "_displayName": "ml",
+            "_servingDesc": "100 ml",
+            "proteinGrams": 3.49,
+            "vegetableServings": 0,
+            "glpServings": 0,
+            "fiberGrams": 0,
+            "unitApplangaKey": "unit_milliliters_abbr"
+          }
+        ],
+        "isZeroPoints": false,
+        "isPowerFood": true,
+        "isCommunityFood": false,
+        "versionCreatedDate": "2023-11-15T06:14:24.532Z",
+        "_displayName": "Milch, entrahmt, 0,3 % Fett",
+        "_sectionName": "",
+        "_ingredientName": "Milch, entrahmt, 0,3 % Fett",
+        "_subType": "",
+        "proteinGrams": 3.49,
+        "validationIssues": [],
+        "pointsPrecise": 1.1248,
+        "points": 1,
+        "vegetableServings": 0,
+        "glpServings": 0,
+        "fiberGrams": 0
+      },
+      "portionName": "ml",
+      "pointsPrecise": 2.2496,
+      "vegetableServings": 0,
+      "glpServings": 0,
+      "proteinGrams": 6.98,
+      "fiberGrams": 0,
+      "isZPF": false
+    },
+    {
+      "itemId": "c0ffee00000000000000002d",
+      "itemSequence": 1,
+      "itemVersionId": "c0ffee00000000000000002e",
+      "itemType": "WWFOOD",
+      "portionId": "c0ffee00000000000000002f",
+      "quantity": 2,
+      "points": 0,
+      "smartPoints": 5,
+      "pointsPlusCountPrecise": 4.9508,
+      "pointsPlusNoCountPrecise": 0,
+      "smartPointsCountPrecise": 5.2836,
+      "smartPointsNoCountPrecise": 0,
+      "freestyleCountPrecise": 0,
+      "freestyleNoCountPrecise": 0,
+      "tier3CountPrecise": 0,
+      "diabetesCountPrecise": 5.2836,
+      "diabetesPlusCountPrecise": 5.2836,
+      "maxPoints1CountPrecise": 5.9148,
+      "maxPoints2CountPrecise": 8.5764,
+      "baselineMax2CountPrecise": 8.5764,
+      "maxPointsBaselineCountPrecise": 5.9148,
+      "smartPointsBaselineCountPrecise": 5.2836,
+      "itemDetail": {
+        "_id": "c0ffee00000000000000002d",
+        "__v": 0,
+        "brandName": "",
+        "contentCategories": [
+          {
+            "category": "Eier",
+            "subCategories": [
+              "Eier"
+            ],
+            "_id": "c0ffee000000000000000034"
+          }
+        ],
+        "contentTags": [
+          {
+            "tagType": "food_season(s)",
+            "tags": [
+              "ganzes Jahr"
+            ],
+            "_id": "c0ffee000000000000000035"
+          },
+          {
+            "tagType": "food_package type",
+            "tags": [
+              "n/a"
+            ],
+            "_id": "c0ffee000000000000000036"
+          },
+          {
+            "tagType": "food_other",
+            "tags": [
+              "FreestyleZeroPoint",
+              "Tier3ZeroPoint"
+            ],
+            "_id": "c0ffee000000000000000037"
+          }
+        ],
+        "createdDate": "2015-10-13T21:27:43.676Z",
+        "dataPumpProcessDate": "2016-12-20T04:01:59.659Z",
+        "dataPumpReceiveDate": "2016-12-20T03:12:57.695Z",
+        "foodEntityId": "c0ffee000000000000000038",
+        "foodType": "SUPER-GENERIC",
+        "gtin": [],
+        "images": [
+          {
+            "url": "https://example.test/image.jpg",
+            "altTag": "Eier",
+            "width": 50,
+            "height": 50,
+            "imageType": "SMALL",
+            "_id": "c0ffee000000000000000039"
+          },
+          {
+            "url": "https://example.test/image.jpg",
+            "altTag": "Eier",
+            "width": 117,
+            "height": 133,
+            "imageType": "MEDIUM",
+            "_id": "c0ffee00000000000000003a"
+          },
+          {
+            "url": "https://example.test/image.jpg",
+            "altTag": "Eier",
+            "width": 216,
+            "height": 216,
+            "imageType": "LARGE",
+            "_id": "c0ffee00000000000000003b"
+          }
+        ],
+        "isActive": true,
+        "isSearchable": true,
+        "manufacturer": {
+          "id": null,
+          "name": "",
+          "brandId": null
+        },
+        "market": "DE",
+        "sourceId": 120660,
+        "sourceType": "WWFOOD",
+        "trackCount12M": 0,
+        "trackCount1M": 0,
+        "trackCount2M": 0,
+        "trackCount3M": 0,
+        "updatedDate": "2025-10-10T10:28:25.006Z",
+        "trackedCounts": {
+          "dec": {
+            "updatedDate": "2026-12-03T11:07:50.202Z",
+            "count": 16857
+          },
+          "nov": {
+            "updatedDate": "2026-12-03T09:52:37.380Z",
+            "count": 238571
+          },
+          "oct": {
+            "updatedDate": "2026-11-20T12:40:30.542Z",
+            "count": 263809
+          },
+          "sep": {
+            "updatedDate": "2026-12-01T07:49:00.279Z",
+            "count": 270856
+          },
+          "jan": {
+            "updatedDate": "2026-11-09T12:50:04.821Z",
+            "count": 548060
+          },
+          "feb": {
+            "updatedDate": "2026-05-28T09:05:48.105Z",
+            "count": 457775
+          },
+          "mar": {
+            "updatedDate": "2026-06-21T05:55:55.650Z",
+            "count": 455494
+          },
+          "apr": {
+            "updatedDate": "2026-07-15T19:57:08.489Z",
+            "count": 382344
+          },
+          "may": {
+            "updatedDate": "2026-07-22T12:23:23.234Z",
+            "count": 345300
+          },
+          "aug": {
+            "updatedDate": "2026-11-23T08:46:24.946Z",
+            "count": 288780
+          },
+          "jun": {
+            "updatedDate": "2026-08-30T17:02:51.688Z",
+            "count": 313400
+          },
+          "jul": {
+            "updatedDate": "2026-10-17T09:19:01.255Z",
+            "count": 291761
+          }
+        },
+        "wineId": "c0ffee00000000000000003c",
+        "pointsInfo": {
+          "maxPoints": 4.929,
+          "zpfComp": {
+            "egg": 1
+          },
+          "amount": {
+            "quantity": 100,
+            "unit": "g"
+          },
+          "vegetableServings": 0,
+          "glpServings": 0,
+          "maxPointsHigh": 4.929,
+          "maxPointsLow": 0,
+          "proteinGrams": 13,
+          "_id": "c0ffee00000000000000003d",
+          "fiberGrams": 0
+        },
+        "displayAsZPF": true,
+        "zpfName": "Hühnereier",
+        "isGlpApproved": false,
+        "isGlpGoToList": true,
+        "searchableIn": [
+          "TRACKING",
+          "RECIPE_BUILDER",
+          "MEAL_BUILDER"
+        ],
+        "glpCategory": "EGG",
+        "canonicalIds": [
+          "00000000-0000-4000-8000-000000000003"
+        ],
+        "versionId": "c0ffee00000000000000002e",
+        "name": "Eier, Hühnerei/Ei, ganz",
+        "ingredientName": "Eier, Hühnereier",
+        "portions": [
+          {
+            "name": "Stück",
+            "displayWeight": true,
+            "preparationStyle": "Gewichtsklasse M",
+            "wineId": "c0ffee00000000000000003e",
+            "winePortionNameId": "c0ffee00000000000000003f",
+            "isActive": true,
+            "size": 1,
+            "weight": 60,
+            "weightType": "g",
+            "default": false,
+            "pointsPrecise": 0,
+            "smartPointsPrecise": null,
+            "smartPointsPreciseOverride": null,
+            "pointsPlusCountPrecise": 2.4754,
+            "pointsPlusNoCountPrecise": 0,
+            "smartPointsCountPrecise": 2.6418,
+            "smartPointsNoCountPrecise": 0,
+            "freestyleCountPrecise": 0,
+            "freestyleNoCountPrecise": 0,
+            "tier3CountPrecise": 0,
+            "diabetesCountPrecise": 2.6418,
+            "diabetesPlusCountPrecise": 2.6418,
+            "maxPoints1CountPrecise": 2.9574,
+            "maxPoints2CountPrecise": 4.2882,
+            "baselineMax2CountPrecise": 4.2882,
+            "maxPointsBaselineCountPrecise": 2.9574,
+            "smartPointsBaselineCountPrecise": 2.6418,
+            "nutrition": {
+              "fat": 6.6,
+              "carbs": 0.6,
+              "carbsWithoutFiber": 0.6,
+              "fiber": 0,
+              "protein": 7.8,
+              "calories": 93,
+              "saturatedFat": 1.8599999999999999,
+              "sugar": 0.6,
+              "addedSugar": 0,
+              "salt": 0.222,
+              "isEstimatedSugar": false,
+              "alcohol": 0,
+              "sugarAlcohol": 0,
+              "sodium": 88.8,
+              "erythritol": 0
+            },
+            "aliases": [],
+            "_id": "c0ffee00000000000000002f",
+            "points": 0,
+            "smartPoints": null,
+            "_displayName": "Stück (Gewichtsklasse M)",
+            "_servingDesc": "1 Stück (Gewichtsklasse M)",
+            "proteinGrams": 7.8,
+            "vegetableServings": 0,
+            "glpServings": 0,
+            "fiberGrams": 0,
+            "unitApplangaKey": "unit_grams_abbr"
+          }
+        ],
+        "isZeroPoints": false,
+        "isPowerFood": true,
+        "freestylePreciseOverride": 0,
+        "tier3PreciseOverride": 0,
+        "isCommunityFood": false,
+        "versionCreatedDate": "2025-10-10T10:28:25.006Z",
+        "_displayName": "Eier, Hühnereier",
+        "_sectionName": "",
+        "_ingredientName": "Eier, Hühnereier",
+        "_subType": "",
+        "proteinGrams": 13,
+        "validationIssues": [],
+        "pointsPrecise": 0,
+        "points": 0,
+        "vegetableServings": 0,
+        "glpServings": 0,
+        "fiberGrams": 0
+      },
+      "portionName": "Stück",
+      "pointsPrecise": 0,
+      "vegetableServings": 0,
+      "glpServings": 0,
+      "proteinGrams": 15.6,
+      "fiberGrams": 0,
+      "isZPF": true
+    }
+  ],
+  "isFavorite": false,
+  "favoriteEntryId": null,
+  "_servingDesc": "1 Portion(en)",
+  "isAuthor": true,
+  "validationIssues": [],
+  "vegetableServings": 0,
+  "glpServings": 0,
+  "proteinGrams": 22.58,
+  "fiberGrams": 0
+}
