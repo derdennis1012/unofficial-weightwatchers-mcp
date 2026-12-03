@@ -1,13 +1,13 @@
 // Records the hero demo (the stylised chat mock with invented data) as MP4, WebM, GIF and a poster.
 //   npm run serve   (in another terminal)
-//   node scripts/record-demo.mjs [--url http://127.0.0.1:4337/unofficial-weightwatchers-mcp/]
+//   node scripts/record-demo.mjs [--url http://127.0.0.1:4337/]
 // Writes assets/demo/demo.{mp4,webm,gif} and assets/demo/demo-poster.png. Needs ffmpeg.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const i = process.argv.indexOf('--url');
-const URL_ = i > 0 ? process.argv[i + 1] : 'http://127.0.0.1:4337/unofficial-weightwatchers-mcp/';
+const URL_ = i > 0 ? process.argv[i + 1] : 'http://127.0.0.1:4337/';
 const OUT = new URL('../../assets/demo/', import.meta.url).pathname;
 const TMP = new URL('../.demo-tmp/', import.meta.url).pathname;
 fs.mkdirSync(OUT, { recursive: true });

@@ -35,7 +35,7 @@ types/        hand-written TypeScript declarations (npm run typecheck)
 examples/     library examples
 test/         offline tests, opt-in live suite in test/live/
 docs/         documentation (tools.md is generated)
-site/         project website (GitHub Pages)
+site/         project website (ww-mcp.qadsoft.dev)
 assets/       logos
 scripts/      maintenance scripts (tool docs generator, .mcpb packer)
 mcpb/         Claude Desktop extension manifest template

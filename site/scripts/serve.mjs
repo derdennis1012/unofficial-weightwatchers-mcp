@@ -1,4 +1,4 @@
-// Serves site/dist under the GitHub Pages base path, with the same 404 behaviour as Pages.
+// Serves site/dist at the root, with a real 404 for unknown paths (like the production nginx).
 //   node scripts/serve.mjs [--port 4337]
 import http from 'node:http';
 import fs from 'node:fs';
@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
-const BASE = '/unofficial-weightwatchers-mcp/';
+const BASE = '/';
 const i = process.argv.indexOf('--port');
 const PORT = Number(i > 0 ? process.argv[i + 1] : (process.env.PORT ?? 4337));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.gif': 'image/gif', '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff2': 'font/woff2', '.json': 'application/json', '.txt': 'text/plain', '.xml': 'application/xml', '.mcpb': 'application/octet-stream' };
@@ -14,10 +14,6 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 http
   .createServer((req, res) => {
     const url = new URL(req.url, 'http://x');
-    if (url.pathname === '/' || url.pathname === BASE.slice(0, -1)) {
-      res.writeHead(302, { Location: BASE });
-      return res.end();
-    }
     let file = null;
     if (url.pathname.startsWith(BASE)) {
       const p = path.join(DIST, decodeURIComponent(url.pathname.slice(BASE.length)));
