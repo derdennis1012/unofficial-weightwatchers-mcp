@@ -19,8 +19,9 @@
   <a href="https://buymeacoffee.com/qadsoft"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support-CF6A17?logo=buymeacoffee&logoColor=white" alt="Buy me a coffee"></a>
 </p>
 
-<!-- Demo GIF: assets/demo/demo.gif (to be added, a stylised mock, not a real client) -->
-<!-- Screenshots: assets/screenshots/*.png (to be added) -->
+<p align="center">
+  <img src="assets/demo/demo.gif" alt="An assistant saves a recipe in WeightWatchers, WW computes the points, and one serving is tracked for lunch (stylised mock with invented data, not a real client)" width="860">
+</p>
 
 > **Disclaimer.** This project is unofficial. It is not affiliated with,
 > endorsed by, or supported by WW International, Inc. or WeightWatchers.
@@ -33,6 +34,12 @@
 > water, activity, `ww_api_call`) change your real data.** This project has no
 > server and no telemetry, and its requests go only to WeightWatchers. Tool results (points, weight,
 > diary entries) are passed to your AI assistant and processed by its provider. Not medical advice.
+
+<!-- Screenshots: assets/screenshots/*.png, rendered by site/scripts/render.mjs from invented data -->
+<p align="center">
+  <img src="assets/screenshots/mcp-chat.png" alt="Logging a recipe for lunch through the MCP server (stylised mock, not a real client)" width="48%">
+  <img src="assets/screenshots/cli.png" alt="The ww command line tool showing the day summary and tracked foods (invented data)" width="48%">
+</p>
 
 ## What you can do
 
