@@ -15,6 +15,34 @@ const onScroll = () => nav?.classList.toggle('!border-line', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
+/* ------------------------------------------------------------------ menu (small screens)
+   A <details> element: works without JS. Here it only closes on a link, Escape or a click outside. */
+const menu = $('[data-menu]');
+if (menu) {
+  menu.addEventListener('click', (e) => e.target instanceof Element && e.target.closest('a') && menu.removeAttribute('open'));
+  addEventListener('keydown', (e) => e.key === 'Escape' && menu.open && (menu.removeAttribute('open'), $('summary', menu).focus()));
+  document.addEventListener('click', (e) => menu.open && !menu.contains(e.target) && menu.removeAttribute('open'));
+}
+
+/* ------------------------------------------------------------------ "on this page": mark the section being read */
+const tocLinks = $$('.toc a[href^="#"]');
+if (tocLinks.length && 'IntersectionObserver' in window) {
+  const byId = new Map(tocLinks.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const targets = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  const visible = new Set();
+  const mark = () => {
+    const first = targets.find((t) => visible.has(t));
+    if (!first) return;
+    tocLinks.forEach((a) => a.classList.remove('is-current'));
+    byId.get(first.id)?.classList.add('is-current');
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+    mark();
+  }, { rootMargin: '-80px 0px -55% 0px' });
+  targets.forEach((t) => io.observe(t));
+}
+
 /* ------------------------------------------------------------------ copy buttons */
 for (const btn of $$('[data-copy]')) {
   btn.addEventListener('click', async () => {
@@ -261,18 +289,24 @@ if (demo && !reduce && !finalOnly) {
     await clock.wait(4200);
   };
 
-  // Play only while the demo is on screen; loop with a short fade.
+  // The page opens on the finished moment (the HTML as written). After a pause in view, the demo
+  // fades, rewinds and plays the conversation; it loops only while on screen.
+  const HOLD = 2600;
   let playing = false;
   let visible = false;
+  let held = false;
   const loop = async () => {
     if (playing) return;
     playing = true;
+    if (!held) {
+      await clock.wait(HOLD);
+      held = true;
+    }
     while (visible) {
-      await play();
-      if (!visible) break;
       await demo.animate([{ opacity: 1 }, { opacity: 0.35 }], { duration: 350, easing: 'ease-in', fill: 'forwards' }).finished;
       reset();
       demo.getAnimations().forEach((a) => a.cancel());
+      await play();
     }
     playing = false;
   };

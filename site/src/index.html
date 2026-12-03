@@ -1,78 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WeightWatchers MCP server, CLI and API (unofficial) · points and food diary from Claude</title>
-  <meta name="description" content="Unofficial WeightWatchers (WW) MCP server, CLI, Node.js library and local HTTP API. Ask Claude, Cursor or VS Code for your points, save recipes so WW computes the points, and track meals. {{TOTAL}} tools, open source, MIT.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="{{SITE_URL}}">
-  <meta name="theme-color" content="#f5f7fa">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Unofficial WeightWatchers MCP">
-  <meta property="og:title" content="Your WeightWatchers diary, kept by your AI assistant (unofficial)">
-  <meta property="og:description" content="MCP server, CLI, Node library and local HTTP API for WeightWatchers. Points, diary and recipes from Claude, Cursor or the terminal. Open source, unofficial.">
-  <meta property="og:url" content="{{SITE_URL}}">
-  <meta property="og:image" content="{{SITE_URL}}og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="An assistant saves a chickpea curry in WeightWatchers and tracks one serving for lunch">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{{SITE_URL}}og.png">
-  <link rel="icon" href="{{BASE}}favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="{{BASE}}favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="{{BASE}}apple-touch-icon.png">
-  <link rel="preload" href="{{BASE}}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{BASE}}site.css?v={{BUILD}}">
-  <script>document.documentElement.classList.add('js')</script>
-  <!--@rybbit-->
-  <script type="module" src="{{BASE}}main.js?v={{BUILD}}"></script>
-  <script type="module" src="{{BASE}}track.js?v={{BUILD}}"></script>
-  <!--@jsonld-->
+  <!--@head-->
 </head>
 <body>
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Skip to content</a>
-
-<header data-nav class="sticky top-0 z-40 border-b border-transparent bg-paper/85 backdrop-blur-md transition-colors">
-  <div class="wrap flex h-[68px] items-center justify-between gap-6">
-    <a href="{{BASE}}" class="flex items-center gap-2.5 text-[16px]" aria-label="Unofficial WeightWatchers MCP, home">
-      <svg viewBox="0 0 32 32" class="size-7" aria-hidden="true"><!--@mark--></svg>
-      <span class="text-[14.5px] sm:text-[16px]"><span class="text-muted">unofficial</span> <span class="font-semibold tracking-[-0.01em]">WeightWatchers MCP</span></span>
-    </a>
-    <nav aria-label="Main" class="flex items-center gap-7 text-[15px]">
-      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#ways" data-track="setup_clicked">Setup</a>
-      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#recipes">Recipes</a>
-      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#tools">Tools</a>
-      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#privacy">Privacy</a>
-      <a class="hidden text-ink-2 hover:text-ink md:inline" href="{{DOCS}}README.md">Docs</a>
-      <a class="btn btn-primary !h-10 !px-3.5 !text-[14.5px]" href="{{REPO}}">
-        <svg viewBox="0 0 24 24" class="size-[18px]" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-        GitHub
-      </a>
-    </nav>
-  </div>
-</header>
+<!--@header-->
 
 <main id="main">
 
   <!-- ================================================================ hero -->
   <section class="wrap pt-12 pb-10 sm:pt-16 lg:pt-20" aria-labelledby="hero-title" data-place="hero">
-    <h1 id="hero-title" class="display max-w-[1120px] text-[40px] sm:text-[60px] lg:text-[78px]" data-reveal>Your WeightWatchers diary, kept by your AI&nbsp;assistant.</h1>
-    <div class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-7 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16" data-reveal style="--d:120ms">
-      <p class="lede max-w-[58ch]">Ask for your points, paste a recipe, say what you had for lunch. An unofficial MCP server, CLI, Node library and local HTTP API that let Claude, Cursor or your own code work with your WW account, while WW does the points maths.</p>
+    <h1 id="hero-title" class="display max-w-[1120px] text-[40px] sm:text-[60px] lg:text-[78px]">Your WeightWatchers diary, kept by your AI&nbsp;assistant.</h1>
+    <div class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-7 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+      <p class="lede max-w-[58ch]">Ask for your points, paste a recipe, say what you had for lunch. An unofficial MCP server for WeightWatchers, with a CLI, a Node library and a local HTTP API, so Claude, Cursor or your own code can work with your WW account while WW does the points maths.</p>
       <div class="lg:justify-self-end">
         <div class="flex flex-wrap gap-3">
-          <a class="btn btn-primary" href="#ways" data-track="setup_clicked">Set it up <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn btn-quiet" href="{{MCPB}}">Download for Claude Desktop</a>
+          <a class="btn btn-primary" href="/setup/" data-track="setup_clicked">Set it up <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-text" href="{{MCPB}}">or get the Claude Desktop extension</a>
         </div>
-        <p class="mt-4 text-[14px] leading-relaxed text-muted">Free and open source (MIT) · runs on your computer · not affiliated with WeightWatchers</p>
+        <p class="mt-5 text-[14px] leading-relaxed text-muted">Free and open source (MIT) · runs on your computer · {{TOTAL}} tools</p>
+        <p class="unofficial !mt-2"><span class="kind-dot" data-kind="destructive" aria-hidden="true"></span><span>Unofficial: not affiliated with WeightWatchers, uses their private API. <a class="link" href="/faq/#account">Risks</a></span></p>
       </div>
     </div>
   </section>
 
   <!-- ================================================================ hero demo -->
   <section class="wrap" aria-label="Example: logging a recipe for lunch">
-    <div id="demo" class="stage demo p-3 sm:p-6 lg:p-8" data-demo data-reveal style="--d:200ms">
+    <div id="demo" class="stage demo p-3 sm:p-6 lg:p-8" data-demo>
       <div class="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)]">
 
         <!-- chat -->
@@ -191,14 +145,14 @@
     <div class="grid gap-8 lg:grid-cols-[260px_1fr] lg:items-center lg:gap-12">
       <h2 id="clients-title" class="text-[17px] leading-snug font-medium text-ink-2" data-reveal>Works in the assistants and tools you already use</h2>
       <ul class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-0" data-reveal style="--d:80ms">
-        <li class="dock-item"><!--@logo:claude:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">Claude</span><span class="block text-[12.5px] text-muted">Desktop and Code</span></span></li>
-        <li class="dock-item"><!--@logo:openai:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">Codex</span><span class="block text-[12.5px] text-muted">OpenAI, over stdio</span></span></li>
-        <li class="dock-item"><!--@logo:cursor:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">Cursor</span><span class="block text-[12.5px] text-muted">mcp.json</span></span></li>
-        <li class="dock-item"><!--@logo:vscode:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">VS Code</span><span class="block text-[12.5px] text-muted">Copilot agent mode</span></span></li>
-        <li class="dock-item"><!--@logo:n8n:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">n8n</span><span class="block text-[12.5px] text-muted">via the HTTP API</span></span></li>
+        <li><a class="dock-item" href="/setup/claude/" data-track="setup_clicked"><!--@logo:claude:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">Claude</span><span class="block text-[12.5px] text-muted">Desktop and Code</span></span></a></li>
+        <li><a class="dock-item" href="/setup/#any-mcp-client" data-track="setup_clicked"><!--@logo:openai:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">Codex</span><span class="block text-[12.5px] text-muted">OpenAI, over stdio</span></span></a></li>
+        <li><a class="dock-item" href="/setup/cursor/" data-track="setup_clicked"><!--@logo:cursor:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">Cursor</span><span class="block text-[12.5px] text-muted">mcp.json</span></span></a></li>
+        <li><a class="dock-item" href="/setup/vs-code/" data-track="setup_clicked"><!--@logo:vscode:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">VS Code</span><span class="block text-[12.5px] text-muted">Copilot agent mode</span></span></a></li>
+        <li><a class="dock-item" href="/http-api/" data-track="setup_clicked"><!--@logo:n8n:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">n8n</span><span class="block text-[12.5px] text-muted">via the HTTP API</span></span></a></li>
       </ul>
     </div>
-    <p class="mt-8 max-w-[90ch] text-[12.5px] leading-relaxed text-muted">Logos are trademarks of Anthropic, OpenAI, Anysphere, Microsoft and n8n, shown to name compatible clients; none of them endorses this project. ChatGPT itself needs a remote connector with OAuth, which this project does not run.</p>
+    <p class="mt-8 max-w-[90ch] text-[12.5px] leading-relaxed text-muted">Logos are trademarks of Anthropic, OpenAI, Anysphere, Microsoft and n8n, shown to name compatible clients; none of them endorses this project. ChatGPT itself needs a remote connector with OAuth, which this project does not run (<a class="link" href="/faq/#chatgpt">why</a>).</p>
   </section>
 
   <!-- ================================================================ four ways -->
@@ -229,14 +183,14 @@
           <div class="term mt-4">
             <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Claude Code</span></div>
             <div class="relative"><button type="button" class="copy-btn" data-copy aria-label="Copy the Claude Code command">Copy</button>
-              <pre tabindex="0" class="code overflow-x-auto px-5 py-4 pr-20" data-copy-src><code><!--@mcp-cmd--></code></pre></div>
+              <pre tabindex="0" class="code overflow-x-auto px-5 py-4" data-copy-src><code><!--@mcp-cmd--></code></pre></div>
           </div>
           <div class="term mt-4">
             <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Cursor, Claude Desktop, Codex · mcpServers</span></div>
             <div class="relative"><button type="button" class="copy-btn" data-copy aria-label="Copy the JSON configuration">Copy</button>
-              <pre tabindex="0" class="code overflow-x-auto px-5 py-4 pr-20" data-copy-src><code><!--@mcp-json--></code></pre></div>
+              <pre tabindex="0" class="code overflow-x-auto px-5 py-4" data-copy-src><code><!--@mcp-json--></code></pre></div>
           </div>
-          <p class="mt-4 text-[14px] leading-relaxed text-muted">VS Code uses the key <code>servers</code> with <code>"type": "stdio"</code>. Paths for every client: <a class="link text-ink-2" href="{{DOCS}}mcp-clients.md">MCP clients</a>.</p>
+          <p class="mt-4 text-[14px] leading-relaxed text-muted">VS Code uses the key <code>servers</code> with <code>"type": "stdio"</code>. Step by step: <a class="link text-ink-2" href="/setup/claude/">Claude</a>, <a class="link text-ink-2" href="/setup/cursor/">Cursor</a>, <a class="link text-ink-2" href="/setup/vs-code/">VS Code</a>, <a class="link text-ink-2" href="/setup/#any-mcp-client">any MCP client</a>.</p>
         </div>
 
         <!-- CLI -->
@@ -249,7 +203,7 @@
             <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>ww</span></div>
             <pre tabindex="0" class="code overflow-x-auto px-5 py-4 text-[12.5px] sm:text-[13px]"><code><!--@cli-tracked--></code></pre>
           </div>
-          <p class="mt-4 text-[14px] leading-relaxed text-muted">Real output of the <code>ww</code> command on invented data. <code>--json</code> prints the raw response. All commands: <a class="link text-ink-2" href="{{DOCS}}cli.md">CLI reference</a>.</p>
+          <p class="mt-4 text-[14px] leading-relaxed text-muted">Real output of the <code>ww</code> command on invented data. <code>--json</code> prints the raw response. All commands: <a class="link text-ink-2" href="/cli/">CLI reference</a>.</p>
         </div>
 
         <!-- library -->
@@ -258,7 +212,7 @@
             <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>log-lunch.mjs</span></div>
             <pre tabindex="0" class="code overflow-x-auto px-5 py-4 text-[12.5px] sm:text-[13px]"><code><!--@code-example--></code></pre>
           </div>
-          <p class="mt-4 text-[14px] leading-relaxed text-ink-2"><strong class="font-semibold">Node.js 20 or newer, on a server or your machine.</strong> The WW API sends no CORS headers, so a browser cannot call it directly: put your backend or <code>ww serve</code> in between. <a class="link" href="{{DOCS}}library.md">Library reference</a>.</p>
+          <p class="mt-4 text-[14px] leading-relaxed text-ink-2"><strong class="font-semibold">Node.js 20 or newer, on a server or your machine.</strong> The WW API sends no CORS headers, so a browser cannot call it directly: put your backend or <code>ww serve</code> in between. <a class="link" href="/library/">Library reference</a>.</p>
         </div>
 
         <!-- HTTP -->
@@ -266,14 +220,14 @@
           <div class="term">
             <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>ww serve</span></div>
             <div class="relative"><button type="button" class="copy-btn" data-copy aria-label="Copy the commands">Copy</button>
-              <pre tabindex="0" class="code overflow-x-auto px-5 py-4 pr-20 text-[12.5px] sm:text-[13px]" data-copy-src><code><!--@http--></code></pre></div>
+              <pre tabindex="0" class="code overflow-x-auto px-5 py-4 text-[12.5px] sm:text-[13px]" data-copy-src><code><!--@http--></code></pre></div>
             <pre tabindex="0" class="code overflow-x-auto border-t border-term-line px-5 py-4 text-[12.5px] sm:text-[13px]"><code><!--@http-out--></code></pre>
           </div>
           <dl class="mt-5 grid gap-x-8 gap-y-3 text-[14px] sm:grid-cols-2">
             <div><dt class="font-mono text-[12.5px] text-accent">/openapi.json · /docs</dt><dd class="mt-0.5 text-muted">OpenAPI 3.1 for every route, plus a docs page.</dd></div>
             <div><dt class="font-mono text-[12.5px] text-accent">POST /v1/tools/{tool}</dt><dd class="mt-0.5 text-muted">Any of the {{TOTAL}} MCP tools as a JSON call.</dd></div>
             <div><dt class="font-mono text-[12.5px] text-accent">POST /mcp</dt><dd class="mt-0.5 text-muted">MCP over Streamable HTTP, for n8n and other HTTP clients.</dd></div>
-            <div><dt class="font-mono text-[12.5px] text-accent">--read-only</dt><dd class="mt-0.5 text-muted">Only reading tools. Listens on 127.0.0.1 with an API key. <a class="link" href="{{DOCS}}http-api.md">HTTP API reference</a>.</dd></div>
+            <div><dt class="font-mono text-[12.5px] text-accent">--read-only</dt><dd class="mt-0.5 text-muted">Only reading tools. Listens on 127.0.0.1 with an API key. <a class="link" href="/http-api/">HTTP API reference</a>.</dd></div>
           </dl>
         </div>
       </div>
@@ -321,7 +275,7 @@
   <section id="tools" class="wrap pt-24 pb-10 sm:pt-32" aria-labelledby="tools-title">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16" data-reveal>
       <div>
-        <h2 id="tools-title" class="h2">{{TOTAL}} tools, each marked by what it may change.</h2>
+        <h2 id="tools-title" class="h2">{{TOTAL}} MCP tools, each marked by what it may change.</h2>
         <p class="lede mt-5">Every tool carries MCP annotations, so clients that ask before writing can ask. Destructive means it can delete or overwrite; deleting is a soft delete at WW, and the object stays readable by its ID.</p>
       </div>
       <div>
@@ -337,7 +291,10 @@
     <div class="mt-14" data-tools>
       <!--@tools-index-->
     </div>
-    <p class="mt-6 border-t border-line pt-6 text-[14.5px] text-muted">Parameters, limits and examples for each tool: <a class="link text-ink-2" href="{{DOCS}}tools.md">tool reference</a>. Anything else in the API: <code class="text-ink-2">ww_api_call</code>, with no safety net.</p>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+      <p class="text-[14.5px] text-muted">Anything else in the API: <code class="text-ink-2">ww_api_call</code>, with no safety net.</p>
+      <a class="more-link" href="/tools/">Parameters and examples for all {{TOTAL}} tools <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
   </section>
 
   <!-- ================================================================ privacy -->
@@ -383,8 +340,9 @@
   <section id="faq" class="wrap pt-24 pb-10 sm:pt-32" aria-labelledby="faq-title">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
       <h2 id="faq-title" class="h2" data-reveal>Questions people ask first.</h2>
-      <div data-reveal style="--d:80ms">
+      <div data-reveal style="--d:80ms" data-place="faq">
         <!--@faq-->
+        <a class="more-link mt-8" href="/faq/">All questions: ChatGPT, Node.js, sessions, Samsung Food <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
@@ -397,14 +355,14 @@
           <h2 id="start-title" class="h2">Sign in once, then ask.</h2>
           <p class="lede mt-5">Node.js 20 or newer and a WeightWatchers login with e-mail and password. Only weightwatchers.de is tested; other regions are experimental.</p>
           <div class="mt-7 flex flex-wrap gap-3">
-            <a class="btn btn-primary" href="{{DOCS}}getting-started.md">Getting started <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="btn btn-quiet" href="{{REPO}}">Source on GitHub</a>
+            <a class="btn btn-primary" href="/setup/" data-track="setup_clicked">Getting started <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-text" href="{{REPO}}">Source on GitHub</a>
           </div>
         </div>
         <div class="term">
           <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
           <div class="relative"><button type="button" class="copy-btn" data-copy aria-label="Copy the sign-in command">Copy</button>
-            <pre tabindex="0" class="code overflow-x-auto px-5 py-4 pr-20 text-[12.5px] sm:text-[13px]" data-copy-src><code><!--@login--></code></pre></div>
+            <pre tabindex="0" class="code overflow-x-auto px-5 py-4 text-[12.5px] sm:text-[13px]" data-copy-src><code><!--@login--></code></pre></div>
           <pre tabindex="0" class="code overflow-x-auto border-t border-term-line px-5 py-4 text-[12.5px] text-term-dim sm:text-[13px]"><code>E-mail: <span class="text-term-text">you@example.com</span>
 Password (not stored unless --save-password):
 Signed in as you@example.com (region de)</code></pre>
@@ -414,31 +372,6 @@ Signed in as you@example.com (region de)</code></pre>
   </section>
 </main>
 
-<footer class="border-t border-line">
-  <div class="wrap grid gap-10 py-12 text-[14px] text-muted md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
-    <div>
-      <a href="{{BASE}}" class="flex items-center gap-2.5 text-[15px] text-ink" aria-label="Unofficial WeightWatchers MCP, home"><svg viewBox="0 0 32 32" class="size-6" aria-hidden="true"><!--@mark--></svg><span><span class="text-muted">unofficial</span> <span class="font-semibold">WeightWatchers MCP</span></span></a>
-      <p class="mt-4 max-w-[46ch] leading-relaxed">MIT licensed, made by <a class="link" href="https://github.com/derdennis1012">Dennis Bölling</a>. Not affiliated with WW International, Inc.; “WeightWatchers” and “WW” are trademarks of their owners.</p>
-      <p class="mt-3 max-w-[46ch] text-[13px] leading-relaxed">This page counts visits with a self-hosted Rybbit: no cookies, no IP address stored, nothing that identifies you. <button type="button" class="link" data-optout>Turn measurement off</button></p>
-    </div>
-    <ul class="grid content-start gap-2">
-      <li><a class="hover:text-ink" href="{{REPO}}">GitHub</a></li>
-      <li><a class="hover:text-ink" href="https://www.npmjs.com/package/unofficial-weightwatchers-mcp">npm</a></li>
-      <li><a class="hover:text-ink" href="{{DOCS}}README.md">Documentation</a></li>
-      <li><a class="hover:text-ink" href="{{DOCS}}tools.md">Tool reference</a></li>
-    </ul>
-    <ul class="grid content-start gap-2">
-      <li><a class="hover:text-ink" href="{{REPO}}/blob/main/SECURITY.md">Security</a></li>
-      <li><a class="hover:text-ink" href="{{REPO}}/blob/main/CHANGELOG.md">Changelog</a></li>
-      <li><a class="hover:text-ink" href="https://buymeacoffee.com/qadsoft">Buy me a coffee</a></li>
-    </ul>
-    <div>
-      <p class="font-medium text-ink">More from QAD Soft</p>
-      <ul class="mt-2 grid content-start gap-2">
-        <li><a class="hover:text-ink" href="{{SF_SITE}}" data-track="sister_site_clicked">Samsung Food MCP</a><span class="block text-[13px] text-muted">The recipe side: your Samsung Food library for the same assistant.</span></li>
-      </ul>
-    </div>
-  </div>
-</footer>
+<!--@footer-->
 </body>
 </html>

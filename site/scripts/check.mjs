@@ -6,6 +6,7 @@
 //                          scrolled into view, cut into slices of at most 1800 px
 //   <width>-nojs-<n>.png   the same with JavaScript disabled (what a crawler or a failed script sees)
 //   <width>-hero.png       the first screen
+//   <width>-page-<name>.png  first screen of every other page in sitemap.xml and of the 404 page
 // and prints console errors, horizontal overflow, invisible text, axe violations, transfer size
 // and the status of every link on the page.
 import fs from 'node:fs';
@@ -94,17 +95,45 @@ for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
     await ctx.close();
   }
 }
+// Every other page in the sitemap (and the 404): overflow, console errors, axe, first screen.
+const sm = await (await fetch(new URL('sitemap.xml', URL_))).text();
+const others = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => p !== '/').concat('/this-page-does-not-exist/');
+for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
+  const page = await ctx.newPage();
+  let cur = '';
+  page.on('console', (m) => m.type() === 'error' && !/status of 404/.test(m.text()) && errors.push(`${w} ${cur}: ${m.text()}`));
+  page.on('pageerror', (e) => errors.push(`${w} ${cur}: ${e.message}`));
+  for (const p of others) {
+    cur = p;
+    const res = await page.goto(new URL(p.slice(1), URL_).href, { waitUntil: 'networkidle' });
+    const status = res.status();
+    await page.evaluate(() => document.fonts.ready);
+    const name = p.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'root';
+    await page.screenshot({ path: `${OUT}${w}-page-${name}.png` });
+    const overflow = await page.evaluate(() => {
+      const vw = document.documentElement.clientWidth;
+      return [...document.querySelectorAll('body *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width && (r.right > vw + 1 || r.left < -1) && !el.closest('pre, .overflow-x-auto, .table-wrap, .sr-only, .toc'); }).slice(0, 4).map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 40)}`);
+    });
+    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    const axe = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.length}× ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`));
+    report.push(`${w} ${p} [${status}]: overflow ${overflow.length ? overflow.join(' | ') : 'none'}; axe ${axe.length ? '\n  ' + axe.join('\n  ') : '0 violations'}`);
+    if (!hrefs.includes(p)) hrefs.push(...(await page.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.href))).filter((x) => !hrefs.includes(x)));
+  }
+  await ctx.close();
+}
+
 await browser.close();
 
 // Every link: same-page anchors must exist, everything else must answer.
-const anchors = hrefs.filter((h) => h.startsWith(URL_ + '#'));
+const anchors = [...new Set(hrefs)].filter((h) => h.startsWith(URL_ + '#'));
 const html = await (await fetch(URL_)).text();
 for (const a of anchors) {
   const id = a.split('#')[1];
   if (id && !html.includes(`id="${id}"`)) report.push(`missing anchor #${id}`);
 }
 if (LINKS) {
-  for (const h of hrefs.filter((x) => !x.includes('#') || !x.startsWith(URL_))) {
+  for (const h of [...new Set(hrefs.map((x) => x.split('#')[0]))]) {
     let status;
     try {
       const r = await fetch(h, { method: 'GET', redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 link-check' } });
