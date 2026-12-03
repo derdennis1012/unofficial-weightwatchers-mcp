@@ -154,7 +154,8 @@ export const SNIPPETS = {
     '$ curl -H "Authorization: Bearer $WW_API_KEY" \\',
     '    http://127.0.0.1:8787/v1/day/2026-12-03',
   ].join('\n'),
-  'http-out': JSON.stringify({ date: '2026-12-03', pointsDetails: { dailyPointsUsed: 21, dailyPointTarget: 30, dailyPointsRemaining: 9, weeklyPointAllowanceRemaining: 12 } }, null, 2),
+  // Envelope of `ww serve` (docs/http-api.md), trimmed: nutrition, weight and `text` are left out.
+  'http-out': JSON.stringify({ ok: true, data: { date: '2026-12-03', points: { used: 21, target: 30, remaining: 9, weeklyAllowanceRemaining: 12 } } }, null, 2),
 };
 
 /* ------------------------------------------------------------------ build */
