@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { WeightWatchers, MemoryStorage, FileStorage, WWAuthError, WWApiError, WWError, AuthError, WwError } from '../src/lib.js';
 import * as web from '../src/lib.web.js';
 import { createSessionStore } from '../examples/session-store.mjs';
@@ -205,7 +205,7 @@ test('the platform-neutral entry runs where fs is unavailable (module loader blo
     register('data:text/javascript,' + encodeURIComponent("export async function resolve(s, c, n) { if (s === 'node:fs' || s === 'fs' || s === 'node:child_process') throw new Error('blocked ' + s); return n(s, c); }"));
   `;
   const code = `
-    const { WeightWatchers, MemoryStorage } = await import(${JSON.stringify(path.join(root, 'src/lib.web.js'))});
+    const { WeightWatchers, MemoryStorage } = await import(${JSON.stringify(pathToFileURL(path.join(root, 'src/lib.web.js')).href)});
     const ww = new WeightWatchers({ storage: new MemoryStorage(), fetchImpl: async () => new Response('{}', { status: 200 }) });
     console.log(ww.region, typeof ww.daySummary);
   `;
