@@ -6,14 +6,14 @@
   <title>Not found · Unofficial WeightWatchers MCP</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="{{BASE}}favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{{BASE}}styles.css?v={{BUILD}}">
+  <link rel="stylesheet" href="{{BASE}}site.css?v={{BUILD}}">
 </head>
 <body>
-  <main class="wrap" style="padding-block:6rem">
-    <p class="eyebrow">404</p>
-    <h1>This page is not here.</h1>
-    <p class="lede">The link may have moved or has a typo. Everything about the project is on the start page and in the README.</p>
-    <div class="actions"><a class="btn btn-primary" href="{{BASE}}">Back to the start page</a><a class="btn" href="{{REPO}}#readme">Read the README</a></div>
+  <main class="wrap grid min-h-[80vh] content-center py-24">
+    <a href="{{BASE}}" class="mb-16 flex items-center gap-2.5 text-[16px]"><svg viewBox="0 0 32 32" class="size-7" aria-hidden="true"><!--@mark--></svg><span><span class="text-muted">unofficial</span> <span class="font-semibold">WeightWatchers MCP</span></span></a>
+    <h1 class="display max-w-[16ch] text-[48px] sm:text-[72px]">Nothing tracked at this address.</h1>
+    <p class="lede mt-6 max-w-[52ch]">The link may have moved or has a typo. Everything about the project is on the start page and in the README.</p>
+    <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-primary" href="{{BASE}}">Back to the start page</a><a class="btn btn-quiet" href="{{REPO}}#readme">Read the README</a></div>
   </main>
 </body>
 </html>

@@ -3,136 +3,433 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WeightWatchers MCP server for Claude · daily points and food diary (unofficial)</title>
-  <meta name="description" content="Unofficial WeightWatchers (WW) MCP server, CLI and library. Ask your AI assistant for your daily points, search foods, calculate points and track meals. Open source, MIT, credentials stay on your computer.">
-  <meta name="keywords" content="WeightWatchers MCP server, WW points, WeightWatchers API, Claude, Model Context Protocol, MCP, food tracking, unofficial">
+  <title>WeightWatchers MCP server, CLI and API (unofficial) · points and food diary from Claude</title>
+  <meta name="description" content="Unofficial WeightWatchers (WW) MCP server, CLI, Node.js library and local HTTP API. Ask Claude, Cursor or VS Code for your points, save recipes so WW computes the points, and track meals. {{TOTAL}} tools, open source, MIT.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{{SITE_URL}}">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#f6f8f7">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Unofficial WeightWatchers MCP">
-  <meta property="og:title" content="WeightWatchers MCP server for Claude (unofficial)">
-  <meta property="og:description" content="Daily points and your food diary, from your AI assistant. Open source, local, unofficial.">
+  <meta property="og:title" content="Your WeightWatchers diary, kept by your AI assistant (unofficial)">
+  <meta property="og:description" content="MCP server, CLI, Node library and local HTTP API for WeightWatchers. Points, diary and recipes from Claude, Cursor or the terminal. Open source, unofficial.">
   <meta property="og:url" content="{{SITE_URL}}">
   <meta property="og:image" content="{{SITE_URL}}og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An assistant saves a chickpea curry in WeightWatchers and tracks one serving for lunch">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{SITE_URL}}og.png">
   <link rel="icon" href="{{BASE}}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{{BASE}}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{{BASE}}apple-touch-icon.png">
-  <link rel="stylesheet" href="{{BASE}}styles.css?v={{BUILD}}">
+  <link rel="preload" href="{{BASE}}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{BASE}}site.css?v={{BUILD}}">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="{{BASE}}main.js?v={{BUILD}}"></script>
+  <!--@jsonld-->
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="{{BASE}}" aria-label="Unofficial WeightWatchers MCP, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0E2F2D"/><rect x="6" y="17" width="5" height="9" rx="1" fill="#F4F1EA"/><rect x="13.5" y="12" width="5" height="14" rx="1" fill="#F4F1EA"/><rect x="21" y="6" width="5" height="20" rx="1" fill="#F4F1EA"/><circle cx="8.5" cy="10" r="2.6" fill="#2DD4BF"/></svg><span><small>unofficial</small> WeightWatchers MCP</span></a>
-    <nav class="links" aria-label="Main"><a href="#tools">Tools</a><a href="#login">Sign-in</a><a href="{{DOCS}}README.md">Docs</a><a href="{{REPO}}">GitHub</a></nav>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Skip to content</a>
+
+<header data-nav class="sticky top-0 z-40 border-b border-transparent bg-paper/85 backdrop-blur-md transition-colors">
+  <div class="wrap flex h-[68px] items-center justify-between gap-6">
+    <a href="{{BASE}}" class="flex items-center gap-2.5 text-[16px]" aria-label="Unofficial WeightWatchers MCP, home">
+      <svg viewBox="0 0 32 32" class="size-7" aria-hidden="true"><!--@mark--></svg>
+      <span class="text-[14.5px] sm:text-[16px]"><span class="text-muted">unofficial</span> <span class="font-semibold tracking-[-0.01em]">WeightWatchers MCP</span></span>
+    </a>
+    <nav aria-label="Main" class="flex items-center gap-7 text-[15px]">
+      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#ways">Setup</a>
+      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#recipes">Recipes</a>
+      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#tools">Tools</a>
+      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#privacy">Privacy</a>
+      <a class="hidden text-ink-2 hover:text-ink md:inline" href="{{DOCS}}README.md">Docs</a>
+      <a class="btn btn-primary !h-10 !px-3.5 !text-[14.5px]" href="{{REPO}}">
+        <svg viewBox="0 0 24 24" class="size-[18px]" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        GitHub
+      </a>
+    </nav>
   </div>
 </header>
-<div class="notice" role="note"><div class="wrap"><strong>Unofficial.</strong> Not affiliated with or endorsed by WW International or WeightWatchers. It uses a private API that can change and may violate the WW terms. Write tools change your real tracking data.</div></div>
 
 <main id="main">
-  <div class="wrap hero">
-    <div>
-      <p class="eyebrow">MCP server · CLI · library</p>
-      <h1>Ask your assistant how many points are left.</h1>
-      <p class="lede">An open source connector between your WeightWatchers account and Claude, Cursor or your terminal. It reads your day, searches the food catalogue, calculates points and tracks meals when you tell it to. Nothing runs on a server of ours: your sign-in stays on your computer.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#setup">Set it up</a>
-        <a class="btn" href="{{REPO}}">View on GitHub</a>
+
+  <!-- ================================================================ hero -->
+  <section class="wrap pt-12 pb-10 sm:pt-16 lg:pt-20" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="display max-w-[1120px] text-[40px] sm:text-[60px] lg:text-[78px]" data-reveal>Your WeightWatchers diary, kept by your AI&nbsp;assistant.</h1>
+    <div class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-7 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16" data-reveal style="--d:120ms">
+      <p class="lede max-w-[58ch]">Ask for your points, paste a recipe, say what you had for lunch. An unofficial MCP server, CLI, Node library and local HTTP API that let Claude, Cursor or your own code work with your WW account, while WW does the points maths.</p>
+      <div class="lg:justify-self-end">
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-primary" href="#ways">Set it up <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-quiet" href="{{MCPB}}">Download for Claude Desktop</a>
+        </div>
+        <p class="mt-4 text-[14px] leading-relaxed text-muted">Free and open source (MIT) · runs on your computer · not affiliated with WeightWatchers</p>
       </div>
-    </div>
-    <div class="terminal" aria-label="Example session">
-<pre><span class="dim">you</span>      How many points do I have left today?
-<span class="acc">ww_day</span>   <span class="dim">read-only</span>
-<span class="dim">claude</span>   Used 17 of 30. 13 left today, plus 21
-         from the weekly allowance.
-
-<span class="dim">you</span>      Track 80 g basmati rice for dinner.
-<span class="acc">ww_search_food</span> <span class="dim">read-only</span>
-<span class="acc">ww_track</span>  <span class="dim">asks first: writes to your diary</span>
-<span class="dim">claude</span>   Added to evening. 13 - 3 = 10 left.</pre>
-    </div>
-  </div>
-
-  <section id="what">
-    <div class="wrap">
-      <h2>What it covers</h2>
-      <p class="section-lede">{{TOOL_COUNT}} tools today: {{ACCESS_SUMMARY}}.</p>
-      <ul class="ledger">
-        <li><b>Day</b><span>Points used, target and remaining, weekly allowance, nutrition against your targets, latest weight.</span></li>
-        <li><b>Diary</b><span>What you tracked, by meal slot. Add entries from a food or as a quick entry, remove them again.</span></li>
-        <li><b>Food search</b><span>The WW catalogue with portions, plus your frequent and recent foods. The assistant picks the match in conversation.</span></li>
-        <li><b>Points</b><span>The WW points formula for any nutrition values per portion, without touching your account.</span></li>
-        <li><b>Recipes and own foods</b><span>Create your own recipes, foods and saved meals in WW so WW computes the points, then track them. Favorites too.</span></li>
-        <li><b>Water, activity, weight</b><span>Water per day, exercises with a points preview, and weigh-ins (read only).</span></li>
-        <li><b>Raw access</b><span>Any other endpoint of the private API, for exploring. No safety net.</span></li>
-      </ul>
     </div>
   </section>
 
-  <section id="setup">
-    <div class="wrap cols">
+  <!-- ================================================================ hero demo -->
+  <section class="wrap" aria-label="Example: logging a recipe for lunch">
+    <div id="demo" class="stage demo p-3 sm:p-6 lg:p-8" data-demo data-reveal style="--d:200ms">
+      <div class="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)]">
+
+        <!-- chat -->
+        <div class="card flex min-h-[560px] flex-col overflow-hidden">
+          <div class="flex h-11 items-center justify-between border-b border-line px-4">
+            <div class="flex items-center gap-1.5" aria-hidden="true"><i class="size-2.5 rounded-full bg-line-strong"></i><i class="size-2.5 rounded-full bg-line-strong"></i><i class="size-2.5 rounded-full bg-line-strong"></i></div>
+            <span class="text-[13.5px] font-medium">Lunch</span>
+            <span class="flex items-center gap-1.5 font-mono text-[11.5px] text-muted"><i class="size-1.5 rounded-full bg-mint"></i>weightwatchers</span>
+          </div>
+
+          <div class="flex flex-1 flex-col justify-end gap-4 px-4 pt-6 pb-4 sm:px-6">
+            <div class="ml-auto max-w-[88%] rounded-[10px] bg-paper-2 px-4 py-3 text-[14.5px] leading-relaxed" data-user data-step>
+              <p>Log my lunch: this recipe, I had one of the four servings.</p>
+              <div class="mt-2.5 rounded-[7px] border border-line bg-card px-3 py-2.5 text-[13px] leading-[1.6] text-ink-2">
+                <p class="font-semibold text-ink">Chickpea &amp; spinach curry <span class="font-normal text-muted">· serves 4</span></p>
+                <p>2 tins chickpeas, 200 g baby spinach, 400 ml light coconut milk, 1 onion, 2 tbsp red curry paste, 1 tbsp olive oil, 150 g basmati rice</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3" data-step="intro">
+              <span class="mt-0.5 grid size-7 flex-none place-items-center rounded-full bg-deep text-mint" aria-hidden="true"><svg viewBox="0 0 16 16" class="size-3.5"><path fill="currentColor" d="M8 0l1.7 5.2L15 7l-5.3 1.8L8 14l-1.7-5.2L1 7l5.3-1.8z"/></svg></span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[14.5px] leading-relaxed">I’ll match the ingredients in WW, save the recipe so WW calculates the points, then track one serving.</p>
+                <div class="mt-3 flex flex-wrap gap-2" aria-label="Tools used">
+                  <span class="chip" data-chip="search" data-kind="read"><span class="ico"><svg class="spin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ww_search_food <span class="n">×<span data-n>7</span></span></span>
+                  <span class="chip" data-chip="create" data-kind="write"><span class="ico"><svg class="spin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ww_create_my_recipe</span>
+                  <span class="chip" data-chip="track" data-kind="write"><span class="ico"><svg class="spin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ww_track</span>
+                  <span class="chip" data-chip="day" data-kind="read"><span class="ico"><svg class="spin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ww_day</span>
+                </div>
+                <p class="mt-3.5 text-[14.5px] leading-relaxed" data-reply>Done. <strong class="font-semibold">Chickpea &amp; spinach curry</strong> is saved in your recipes at 7 points per serving, and one serving is in your diary under lunch. You’ve used 21 of 30 today, so 9 are left, plus 12 in your weekly allowance.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-line p-3">
+            <div class="flex items-center gap-3 rounded-[8px] border border-line bg-paper px-3.5 py-2.5">
+              <span class="min-w-0 flex-1 truncate text-[14px] text-muted" data-typing>Reply…</span>
+              <span class="grid size-7 flex-none place-items-center rounded-[6px] bg-deep text-on-deep" aria-hidden="true"><svg viewBox="0 0 16 16" class="size-3.5"><path d="M8 13V3m-4 4 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- recipe + today -->
+        <div class="flex min-w-0 flex-col gap-3 sm:gap-5">
+          <div class="relative">
+          <div class="absolute inset-0 grid place-items-center rounded-[12px] border border-dashed border-line-strong/80 text-[13.5px] text-muted" aria-hidden="true">New recipes land here</div>
+          <div class="card recipe-card relative flex items-center gap-4 p-4 sm:p-5" data-recipe>
+            <div class="grid size-14 flex-none place-items-center rounded-[10px] bg-apricot-wash text-apricot-ink" aria-hidden="true">
+              <svg viewBox="0 0 32 32" class="size-8"><path d="M4.5 16h23a11.5 9.5 0 0 1-23 0Z" fill="currentColor"/><path d="M11 26.5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 12.5c-1.2-1.4 1.2-2.6 0-4m5 4c-1.2-1.4 1.2-2.6 0-4m5 4c-1.2-1.4 1.2-2.6 0-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[12.5px] font-medium text-mint-ink">Saved to your recipes</p>
+              <p class="truncate text-[17px] font-semibold tracking-[-0.01em]">Chickpea &amp; spinach curry</p>
+              <p class="text-[13px] text-muted">4 servings · 7 ingredients matched</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[34px] leading-none font-semibold tracking-[-0.03em] tabular-nums" data-recipe-pts>7</p>
+              <p class="mt-1 text-[12px] text-muted">per serving</p>
+            </div>
+          </div>
+          </div>
+
+          <div class="card min-w-0 flex-1 p-4 sm:p-6">
+            <div class="flex items-baseline justify-between">
+              <p class="text-[19px] font-semibold tracking-[-0.02em]">Today</p>
+              <p class="text-[13px] text-muted">Thursday, 3 December</p>
+            </div>
+
+            <div class="mt-5 flex items-center gap-6">
+              <div class="relative size-[112px] flex-none sm:size-[132px]">
+                <svg viewBox="0 0 120 120" class="size-full -rotate-90" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-paper-2)" stroke-width="10"/>
+                  <circle class="ring-arc" cx="60" cy="60" r="52" fill="none" stroke="var(--color-deep)" stroke-width="10" stroke-dasharray="152.47 400" data-arc-old/>
+                  <circle class="ring-arc" cx="60" cy="60" r="52" fill="none" stroke="var(--color-apricot)" stroke-width="10" stroke-dasharray="76.24 400" stroke-dashoffset="-152.47" data-arc-new/>
+                </svg>
+                <div class="absolute inset-0 grid place-content-center text-center">
+                  <span class="text-[34px] leading-none font-semibold tracking-[-0.04em] tabular-nums sm:text-[40px]" data-left>9</span>
+                  <span class="mt-1 text-[12px] text-muted">points left</span>
+                </div>
+              </div>
+              <div class="min-w-0 flex-1 text-[14px]">
+                <dl class="grid gap-3">
+                  <div class="flex items-baseline justify-between gap-3 border-b border-line pb-2.5"><dt class="text-muted">Used</dt><dd class="font-semibold tabular-nums"><span data-used>21</span> of 30</dd></div>
+                  <div class="flex items-baseline justify-between gap-3"><dt class="text-muted">Weekly left</dt><dd class="font-semibold tabular-nums">12 of 28</dd></div>
+                </dl>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-paper-2" aria-hidden="true"><div class="h-full w-[43%] rounded-full bg-mint"></div></div>
+              </div>
+            </div>
+
+            <ol class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-1 text-[14.5px]">
+              <li class="meal flex items-center gap-3 px-2 py-2"><span class="w-[72px] flex-none text-[12.5px] text-muted">Breakfast</span><span class="min-w-0 flex-1 truncate">Overnight oats, flat white</span><span class="pts">8</span></li>
+              <li class="meal relative flex items-center gap-3 px-2 py-2" data-meal>
+                <span class="w-[72px] flex-none text-[12.5px] text-muted">Lunch</span>
+                <span class="filled flex min-w-0 flex-1 items-center gap-2"><span class="truncate">Chickpea &amp; spinach curry</span><span class="flex-none rounded-[4px] bg-apricot-wash px-1.5 py-0.5 text-[11px] font-semibold text-apricot-ink">new</span></span>
+                <span class="filled pts">7</span>
+                <span class="empty pl-[92px] text-[14px] text-muted" aria-hidden="true">Nothing tracked yet</span>
+              </li>
+              <li class="meal flex items-center gap-3 px-2 py-2"><span class="w-[72px] flex-none text-[12.5px] text-muted">Snacks</span><span class="min-w-0 flex-1 truncate">Apple, dark chocolate, crispbread</span><span class="pts">6</span></li>
+              <li class="meal flex items-center gap-3 px-2 py-2"><span class="w-[72px] flex-none text-[12.5px] text-muted">Dinner</span><span class="min-w-0 flex-1 truncate text-muted">Nothing tracked yet</span><span class="pts text-muted">0</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13.5px] text-muted">
+      <p>Stylised mock with invented data, not a real client. Connected, the same tools work on your own account.</p>
+      <button type="button" class="hidden items-center gap-2 font-medium text-ink-2 hover:text-ink [.js_&]:inline-flex" data-demo-toggle aria-pressed="false">
+        <svg viewBox="0 0 16 16" class="size-3.5" aria-hidden="true"><path data-icon-pause d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path data-icon-play class="hidden" d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>
+        <span data-toggle-label>Pause animation</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================================================================ clients -->
+  <section class="wrap pt-20 pb-6 sm:pt-24" aria-labelledby="clients-title">
+    <div class="grid gap-8 lg:grid-cols-[260px_1fr] lg:items-center lg:gap-12">
+      <h2 id="clients-title" class="text-[17px] leading-snug font-medium text-ink-2" data-reveal>Works in the assistants and tools you already use</h2>
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-0" data-reveal style="--d:80ms">
+        <li class="dock-item"><!--@logo:claude:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">Claude</span><span class="block text-[12.5px] text-muted">Desktop and Code</span></span></li>
+        <li class="dock-item"><!--@logo:openai:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">Codex</span><span class="block text-[12.5px] text-muted">OpenAI, over stdio</span></span></li>
+        <li class="dock-item"><!--@logo:cursor:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">Cursor</span><span class="block text-[12.5px] text-muted">mcp.json</span></span></li>
+        <li class="dock-item"><!--@logo:vscode:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">VS Code</span><span class="block text-[12.5px] text-muted">Copilot agent mode</span></span></li>
+        <li class="dock-item"><!--@logo:n8n:--><span><span class="block text-[16px] font-semibold tracking-[-0.01em]">n8n</span><span class="block text-[12.5px] text-muted">via the HTTP API</span></span></li>
+      </ul>
+    </div>
+    <p class="mt-8 max-w-[90ch] text-[12.5px] leading-relaxed text-muted">Logos are trademarks of Anthropic, OpenAI, Anysphere, Microsoft and n8n, shown to name compatible clients; none of them endorses this project. ChatGPT itself needs a remote connector with OAuth, which this project does not run.</p>
+  </section>
+
+  <!-- ================================================================ four ways -->
+  <section id="ways" class="wrap pt-24 pb-10 sm:pt-32" aria-labelledby="ways-title">
+    <div class="max-w-[760px]" data-reveal>
+      <h2 id="ways-title" class="h2">Chat with it, script it, or call it over HTTP.</h2>
+      <p class="lede mt-5">All four use the same sign-in on your computer and the same {{TOTAL}} tools. Sign in once with <code class="rounded-[5px] bg-paper-2 px-1.5 py-0.5 text-[0.86em]">ww login</code>; your password goes to WeightWatchers and is not written to disk.</p>
+    </div>
+
+    <div class="ways mt-12 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14" data-ways>
+      <div role="radiogroup" aria-label="Ways to use it">
+        <label class="way"><input class="sr-only" type="radio" name="way" value="mcp" checked><span class="progress" aria-hidden="true"></span><span class="t">MCP server</span><span class="s">For Claude, Cursor, VS Code and other MCP clients.</span></label>
+        <label class="way"><input class="sr-only" type="radio" name="way" value="cli"><span class="progress" aria-hidden="true"></span><span class="t">ww in the terminal</span><span class="s">Points, diary, recipes and weight as plain text.</span></label>
+        <label class="way"><input class="sr-only" type="radio" name="way" value="lib"><span class="progress" aria-hidden="true"></span><span class="t">Node library</span><span class="s">The WeightWatchers class for your own backend.</span></label>
+        <label class="way"><input class="sr-only" type="radio" name="way" value="http"><span class="progress" aria-hidden="true"></span><span class="t">Local HTTP API</span><span class="s">ww serve: REST, OpenAPI and MCP over HTTP.</span></label>
+      </div>
+
+      <div class="min-w-0">
+        <!-- MCP -->
+        <div data-panel="mcp">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-line bg-card p-4 sm:p-5">
+            <div class="flex items-center gap-3.5">
+              <span class="size-9 flex-none [&>svg]:size-full"><!--@logo:claude:--></span>
+              <div><p class="font-semibold">Claude Desktop, one click</p><p class="text-[14px] text-muted">Download the extension, double-click, Install.</p></div>
+            </div>
+            <a class="btn btn-primary !h-10 !text-[14.5px]" href="{{MCPB}}">Download .mcpb</a>
+          </div>
+          <div class="term mt-4">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Claude Code</span></div>
+            <div class="relative"><button type="button" class="copy-btn" data-copy aria-label="Copy the Claude Code command">Copy</button>
+              <pre tabindex="0" class="code overflow-x-auto px-5 py-4 pr-20" data-copy-src><code><!--@mcp-cmd--></code></pre></div>
+          </div>
+          <div class="term mt-4">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Cursor, Claude Desktop, Codex · mcpServers</span></div>
+            <div class="relative"><button type="button" class="copy-btn" data-copy aria-label="Copy the JSON configuration">Copy</button>
+              <pre tabindex="0" class="code overflow-x-auto px-5 py-4 pr-20" data-copy-src><code><!--@mcp-json--></code></pre></div>
+          </div>
+          <p class="mt-4 text-[14px] leading-relaxed text-muted">VS Code uses the key <code>servers</code> with <code>"type": "stdio"</code>. Paths for every client: <a class="link text-ink-2" href="{{DOCS}}mcp-clients.md">MCP clients</a>.</p>
+        </div>
+
+        <!-- CLI -->
+        <div data-panel="cli">
+          <div class="term">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>ww</span></div>
+            <pre tabindex="0" class="code overflow-x-auto px-5 py-4 text-[12.5px] sm:text-[13px]"><code><!--@cli-day--></code></pre>
+          </div>
+          <div class="term mt-4">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>ww</span></div>
+            <pre tabindex="0" class="code overflow-x-auto px-5 py-4 text-[12.5px] sm:text-[13px]"><code><!--@cli-tracked--></code></pre>
+          </div>
+          <p class="mt-4 text-[14px] leading-relaxed text-muted">Real output of the <code>ww</code> command on invented data. <code>--json</code> prints the raw response. All commands: <a class="link text-ink-2" href="{{DOCS}}cli.md">CLI reference</a>.</p>
+        </div>
+
+        <!-- library -->
+        <div data-panel="lib">
+          <div class="term">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>log-lunch.mjs</span></div>
+            <pre tabindex="0" class="code overflow-x-auto px-5 py-4 text-[12.5px] sm:text-[13px]"><code><!--@code-example--></code></pre>
+          </div>
+          <p class="mt-4 text-[14px] leading-relaxed text-ink-2"><strong class="font-semibold">Node.js 20 or newer, on a server or your machine.</strong> The WW API sends no CORS headers, so a browser cannot call it directly: put your backend or <code>ww serve</code> in between. <a class="link" href="{{DOCS}}api.md">Library reference</a>.</p>
+        </div>
+
+        <!-- HTTP -->
+        <div data-panel="http">
+          <div class="term">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>ww serve</span></div>
+            <div class="relative"><button type="button" class="copy-btn" data-copy aria-label="Copy the commands">Copy</button>
+              <pre tabindex="0" class="code overflow-x-auto px-5 py-4 pr-20 text-[12.5px] sm:text-[13px]" data-copy-src><code><!--@http--></code></pre></div>
+            <pre tabindex="0" class="code overflow-x-auto border-t border-term-line px-5 py-4 text-[12.5px] sm:text-[13px]"><code><!--@http-out--></code></pre>
+          </div>
+          <dl class="mt-5 grid gap-x-8 gap-y-3 text-[14px] sm:grid-cols-2">
+            <div><dt class="font-mono text-[12.5px] text-mint-ink">/openapi.json · /docs</dt><dd class="mt-0.5 text-muted">OpenAPI 3.1 for every route, plus a docs page.</dd></div>
+            <div><dt class="font-mono text-[12.5px] text-mint-ink">POST /v1/tools/{tool}</dt><dd class="mt-0.5 text-muted">Any of the {{TOTAL}} MCP tools as a JSON call.</dd></div>
+            <div><dt class="font-mono text-[12.5px] text-mint-ink">POST /mcp</dt><dd class="mt-0.5 text-muted">MCP over Streamable HTTP, for n8n and other HTTP clients.</dd></div>
+            <div><dt class="font-mono text-[12.5px] text-mint-ink">--read-only</dt><dd class="mt-0.5 text-muted">Only reading tools. Listens on 127.0.0.1 with an API key.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ recipes -->
+  <section id="recipes" class="wrap pt-24 pb-10 sm:pt-32" aria-labelledby="recipes-title">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+        <h2 id="recipes-title" class="h2">Paste a recipe and WW works out the points.</h2>
+        <p class="lede mt-5">The assistant looks up every ingredient in the WW food database and saves the recipe in your account. The points come from WeightWatchers’ own calculation, and the recipe stays in your list for next time.</p>
+        <div class="mt-9 border-t border-line pt-6">
+          <p class="text-[15.5px] leading-relaxed text-ink-2"><strong class="font-semibold text-ink">Recipes in Samsung Food?</strong> Run <a class="link" href="{{SF_REPO}}">Unofficial Samsung Food MCP</a> in the same assistant and ask: “Take my oat pancakes from Samsung Food, save them in WeightWatchers and track one serving for breakfast.” The two servers only share what the assistant passes between them.</p>
+        </div>
+      </div>
+
+      <div class="stage p-3 sm:p-6" data-reveal style="--d:100ms">
+        <div class="card overflow-hidden" data-matcher>
+          <div class="flex items-baseline justify-between gap-4 border-b border-line px-4 py-4 sm:px-6">
+            <p class="text-[18px] font-semibold tracking-[-0.015em]">Chickpea &amp; spinach curry</p>
+            <p class="text-[13px] text-muted">serves 4</p>
+          </div>
+          <div class="px-4 pb-2 sm:px-6">
+            <div class="match-row !border-t-0 text-[12px] font-medium text-muted max-sm:!hidden" aria-hidden="true"><span class="src">From the recipe</span><span></span><span>Matched in WW</span><span class="text-right">Points</span></div>
+            <div class="match-row text-[14.5px]" data-row><span class="src">2 tins chickpeas, drained</span><span class="wire"></span><span>Chickpeas, canned · 480 g</span><span class="pts zero justify-end">0</span></div>
+            <div class="match-row text-[14.5px]" data-row><span class="src">200 g baby spinach</span><span class="wire"></span><span>Spinach, raw · 200 g</span><span class="pts zero justify-end">0</span></div>
+            <div class="match-row text-[14.5px]" data-row><span class="src">400 ml light coconut milk</span><span class="wire"></span><span>Coconut milk, light · 400 ml</span><span class="pts justify-end">15</span></div>
+            <div class="match-row text-[14.5px]" data-row><span class="src">1 onion</span><span class="wire"></span><span>Onion, raw · 1 piece</span><span class="pts zero justify-end">0</span></div>
+            <div class="match-row text-[14.5px]" data-row><span class="src">2 tbsp red curry paste</span><span class="wire"></span><span>Curry paste, red · 2 tbsp</span><span class="pts justify-end">3</span></div>
+            <div class="match-row text-[14.5px]" data-row><span class="src">1 tbsp olive oil</span><span class="wire"></span><span>Olive oil · 1 tbsp</span><span class="pts justify-end">4</span></div>
+            <div class="match-row text-[14.5px]" data-row><span class="src">150 g basmati rice</span><span class="wire"></span><span>Basmati rice, dry · 150 g</span><span class="pts justify-end">6</span></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line bg-paper px-4 py-5 sm:px-6">
+            <div class="flex flex-wrap gap-2"><span class="chip" data-kind="read"><span class="kind-dot" aria-hidden="true"></span>ww_search_food ×7</span><span class="chip" data-kind="write"><span class="kind-dot" data-kind="write" aria-hidden="true"></span>ww_create_my_recipe</span></div>
+            <p class="ml-auto flex items-baseline gap-2"><span class="text-[13.5px] text-muted">28 for the pot ÷ 4 servings</span><span class="text-[40px] leading-none font-semibold tracking-[-0.04em] tabular-nums" data-count="7">7</span></p>
+          </div>
+        </div>
+        <p class="mt-3 px-1 text-[12.5px] text-muted">Invented example. Real points depend on your WW plan and the entries the assistant picks; it shows you its matches.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ tools -->
+  <section id="tools" class="wrap pt-24 pb-10 sm:pt-32" aria-labelledby="tools-title">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16" data-reveal>
       <div>
-        <h2>Set it up in two steps</h2>
-        <p class="section-lede">Needs Node.js 20 or newer and a WW account with e-mail and password login. Region <code>de</code> is tested; others are experimental (<code>WW_REGION</code>).</p>
-        <ol class="steps">
-          <li><strong>Sign in once</strong>The password is asked without echo and goes only to WeightWatchers. It is not written to any file.</li>
-          <li><strong>Add the server to your client</strong>Claude Code, Claude Desktop, Cursor, VS Code or any stdio client. Claude Desktop can use the one-click extension.</li>
-        </ol>
+        <h2 id="tools-title" class="h2">{{TOTAL}} tools, each marked by what it may change.</h2>
+        <p class="lede mt-5">Every tool carries MCP annotations, so clients that ask before writing can ask. Destructive means it can delete or overwrite; deleting is a soft delete at WW, and the object stays readable by its ID.</p>
       </div>
-      <div class="terminal" aria-label="Setup commands">
-<pre><span class="dim"># 1. sign in</span>
-npx --package unofficial-weightwatchers-mcp \
-  ww login --email you@example.com
-
-<span class="dim"># 2. Claude Code</span>
-claude mcp add --scope user weightwatchers -- \
-  npx -y unofficial-weightwatchers-mcp
-
-<span class="dim"># other clients: see the docs</span></pre>
+      <div>
+        <dl class="grid grid-cols-3 gap-4 text-[13.5px] sm:text-[14px]">
+          <div><dt class="flex items-center gap-2 text-muted"><span class="kind-dot" aria-hidden="true"></span>read-only</dt><dd class="mt-1 text-[30px] leading-none font-semibold tracking-[-0.03em] tabular-nums" data-count="{{READ}}">{{READ}}</dd></div>
+          <div><dt class="flex items-center gap-2 text-muted"><span class="kind-dot" data-kind="write" aria-hidden="true"></span>write</dt><dd class="mt-1 text-[30px] leading-none font-semibold tracking-[-0.03em] tabular-nums" data-count="{{WRITE}}">{{WRITE}}</dd></div>
+          <div><dt class="flex items-center gap-2 text-muted"><span class="kind-dot" data-kind="destructive" aria-hidden="true"></span>destructive</dt><dd class="mt-1 text-[30px] leading-none font-semibold tracking-[-0.03em] tabular-nums" data-count="{{DESTRUCTIVE}}">{{DESTRUCTIVE}}</dd></div>
+        </dl>
+        <div class="bar mt-4" data-bar aria-hidden="true"><!--@tools-bar--></div>
       </div>
     </div>
+
+    <div class="mt-14" data-tools>
+      <!--@tools-index-->
+    </div>
+    <p class="mt-6 border-t border-line pt-6 text-[14.5px] text-muted">Parameters, limits and examples for each tool: <a class="link text-ink-2" href="{{DOCS}}tools.md">tool reference</a>. Anything else in the API: <code class="text-ink-2">ww_api_call</code>, with no safety net.</p>
   </section>
 
-  <section id="tools">
-    <div class="wrap">
-      <h2>Tools</h2>
-      <p class="section-lede">Every tool carries MCP annotations, so your client can run reads freely and ask before anything that writes or deletes. Full parameters in the <a href="{{DOCS}}tools.md">tool reference</a>.</p>
-      <!--@tools-->
+  <!-- ================================================================ privacy -->
+  <section id="privacy" class="mt-24 bg-deep text-on-deep sm:mt-32" aria-labelledby="privacy-title">
+    <div class="wrap py-24 sm:py-28">
+      <div class="max-w-[780px]" data-reveal>
+        <h2 id="privacy-title" class="h2">What leaves your computer, and where it goes.</h2>
+        <p class="mt-5 text-[18px] leading-relaxed text-on-deep-2 sm:text-[19.5px]">There is no server of ours in between and no telemetry. Two parties see your data: WeightWatchers, as always, and the provider of the assistant you connect.</p>
+      </div>
+
+      <div class="mt-14 grid gap-0 lg:grid-cols-[1fr_120px_1fr_120px_1fr]" data-reveal style="--d:100ms">
+        <div class="flow-node">
+          <h3>WeightWatchers</h3>
+          <p class="mt-2">The only hosts it calls: <code>auth.weightwatchers.&lt;region&gt;</code>, <code>cmx.weightwatchers.&lt;region&gt;</code>, <code>api.ww.com</code>. Every other host is refused, also for raw calls.</p>
+        </div>
+        <div class="flow-wire" aria-hidden="true"><span>HTTPS</span></div>
+        <div class="flow-node !border-mint/50">
+          <h3>Your computer</h3>
+          <ul class="mt-2 grid gap-1.5">
+            <li>Session token in <code>~/.weightwatchers/auth.json</code>, mode 600.</li>
+            <li>Password not stored, unless you opt into the system keychain.</li>
+            <li>In a chat, <code>ww_login</code> opens a local page, so the password never passes through the assistant.</li>
+          </ul>
+        </div>
+        <div class="flow-wire" aria-hidden="true"><span>tool results</span></div>
+        <div class="flow-node">
+          <h3>Your AI provider</h3>
+          <p class="mt-2">Points, diary entries and weight you ask about appear in the conversation and are processed by the model provider of your client. Pick one you are comfortable sharing health data with.</p>
+        </div>
+      </div>
+
+      <dl class="mt-16 grid gap-x-14 lg:grid-cols-2" data-reveal style="--d:150ms">
+        <div class="fact"><dt>Unofficial</dt><dd>Not affiliated with, endorsed by or supported by WW International, Inc. “WeightWatchers” and “WW” are trademarks of their owners; no WW logo is used here.</dd></div>
+        <div class="fact"><dt>Private API</dt><dd>WW has no public API. Using the private one may violate the WeightWatchers Terms of Service and could get an account restricted. It can change or break without notice.</dd></div>
+        <div class="fact"><dt>Real data</dt><dd>Write and destructive tools change your actual diary, recipes, foods, meals, water and activity. Use a client that asks before it writes.</dd></div>
+        <div class="fact"><dt>Not medical advice</dt><dd>It moves numbers between your account and your assistant. Food, weight and health decisions stay with you and the people who treat you.</dd></div>
+      </dl>
+      <p class="mt-8 text-[14.5px] text-on-deep-2">Details in <a class="link text-on-deep" href="{{REPO}}/blob/main/SECURITY.md">SECURITY.md</a>. Found a problem? Report it privately there.</p>
     </div>
   </section>
 
-  <section id="login">
-    <div class="wrap">
-      <h2>Your password, handled carefully</h2>
-      <p class="section-lede">WeightWatchers sessions last a few hours. Here is how the project keeps you signed in without leaving a plaintext password around.</p>
-      <ul class="rules">
-        <li><h3>Never in a file</h3><p>The session token goes to <code>~/.weightwatchers/auth.json</code> with mode 600. The password does not.</p></li>
-        <li><h3>System credential store, if you want</h3><p><code>ww login --save-password</code> uses the macOS Keychain, libsecret on Linux or the Windows Credential Manager, through the platform tools, with no native dependency.</p></li>
-        <li><h3>Environment for servers</h3><p><code>WW_EMAIL</code> and <code>WW_PASSWORD</code> renew the session unattended. They are never written to disk.</p></li>
-        <li><h3>Sign in without the chat</h3><p>The <code>ww_login</code> tool opens a page on 127.0.0.1 with a random key. You type the password in your browser, not into the conversation.</p></li>
-        <li><h3>Only WeightWatchers</h3><p>Requests go to WW hosts only; any other host is refused. No telemetry, no server of ours.</p></li>
-        <li><h3>Nothing sensitive in logs</h3><p>Tokens, passwords and health values are never logged. Read the <a href="{{REPO}}/blob/main/SECURITY.md">security policy</a>.</p></li>
-      </ul>
+  <!-- ================================================================ FAQ -->
+  <section id="faq" class="wrap pt-24 pb-10 sm:pt-32" aria-labelledby="faq-title">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
+      <h2 id="faq-title" class="h2" data-reveal>Questions people ask first.</h2>
+      <div data-reveal style="--d:80ms">
+        <!--@faq-->
+      </div>
     </div>
   </section>
 
-  <section id="together">
-    <div class="wrap">
-      <h2>Works next to Samsung Food</h2>
-      <p class="section-lede">Run it together with <a href="https://github.com/derdennis1012/unofficial-samsung-food-mcp">Unofficial Samsung Food MCP</a>: the assistant reads a recipe there, creates it here as a WW recipe so WW computes the points, and tracks the portion. The two projects do not depend on each other.</p>
+  <!-- ================================================================ start -->
+  <section class="wrap pt-20 pb-24 sm:pt-28" aria-labelledby="start-title">
+    <div class="stage overflow-hidden px-5 py-12 sm:px-12 sm:py-16" data-reveal>
+      <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14">
+        <div>
+          <h2 id="start-title" class="h2">Sign in once, then ask.</h2>
+          <p class="lede mt-5">Node.js 20 or newer and a WeightWatchers login with e-mail and password. Only weightwatchers.de is tested; other regions are experimental.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a class="btn btn-primary" href="{{DOCS}}getting-started.md">Getting started <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-quiet" href="{{REPO}}">Source on GitHub</a>
+          </div>
+        </div>
+        <div class="term">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
+          <div class="relative"><button type="button" class="copy-btn" data-copy aria-label="Copy the sign-in command">Copy</button>
+            <pre tabindex="0" class="code overflow-x-auto px-5 py-4 pr-20 text-[12.5px] sm:text-[13px]" data-copy-src><code><!--@login--></code></pre></div>
+          <pre tabindex="0" class="code overflow-x-auto border-t border-term-line px-5 py-4 text-[12.5px] text-term-dim sm:text-[13px]"><code>E-mail: <span class="text-term-text">you@example.com</span>
+Password (not stored unless --save-password):
+Signed in as you@example.com (region de)</code></pre>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p><strong>Unofficial.</strong> This project is not affiliated with, endorsed by or supported by WW International, Inc. or WeightWatchers. The names are trademarks of their owners; no WW logo is used here.</p>
-    <p>MIT license. Made by <a href="https://qadsoft.dev">Dennis Bölling</a>. <a href="https://buymeacoffee.com/qadsoft" rel="noopener">Buy me a coffee</a> · <a href="{{REPO}}">GitHub</a> · <a href="{{DOCS}}README.md">Docs</a></p>
+<footer class="border-t border-line">
+  <div class="wrap grid gap-10 py-12 text-[14px] text-muted md:grid-cols-[1.3fr_1fr_1fr]">
+    <div>
+      <a href="{{BASE}}" class="flex items-center gap-2.5 text-[15px] text-ink" aria-label="Unofficial WeightWatchers MCP, home"><svg viewBox="0 0 32 32" class="size-6" aria-hidden="true"><!--@mark--></svg><span><span class="text-muted">unofficial</span> <span class="font-semibold">WeightWatchers MCP</span></span></a>
+      <p class="mt-4 max-w-[46ch] leading-relaxed">MIT licensed, made by <a class="link" href="https://github.com/derdennis1012">Dennis Bölling</a>. Not affiliated with WW International, Inc.; “WeightWatchers” and “WW” are trademarks of their owners.</p>
+    </div>
+    <ul class="grid content-start gap-2">
+      <li><a class="hover:text-ink" href="{{REPO}}">GitHub</a></li>
+      <li><a class="hover:text-ink" href="https://www.npmjs.com/package/unofficial-weightwatchers-mcp">npm</a></li>
+      <li><a class="hover:text-ink" href="{{DOCS}}README.md">Documentation</a></li>
+      <li><a class="hover:text-ink" href="{{DOCS}}tools.md">Tool reference</a></li>
+    </ul>
+    <ul class="grid content-start gap-2">
+      <li><a class="hover:text-ink" href="{{REPO}}/blob/main/SECURITY.md">Security</a></li>
+      <li><a class="hover:text-ink" href="{{REPO}}/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a class="hover:text-ink" href="{{SF_REPO}}">Unofficial Samsung Food MCP</a></li>
+      <li><a class="hover:text-ink" href="https://buymeacoffee.com/qadsoft">Buy me a coffee</a></li>
+    </ul>
   </div>
 </footer>
 </body>

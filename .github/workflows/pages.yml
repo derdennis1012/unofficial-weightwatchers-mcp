@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'src/tools/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -29,8 +30,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: site/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      # Root dependencies, so the tool list is read from src/tools instead of a stale copy.
+      - run: npm ci --ignore-scripts
+        working-directory: .
       - run: npm ci
+      - run: npm run sync-tools
       - run: npm run build
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

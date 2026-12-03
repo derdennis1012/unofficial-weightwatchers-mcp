@@ -1,0 +1,21 @@
+{
+  "dayBefore": {
+    "cmd": "ww day 2026-12-03",
+    "out": "2026-12-03\n\n  Points today     14 of 30   (remaining: 16)\n  Weekly allowance 16 of 28   (remaining: 12)\n  Activity         9 earned\n\n  Calories         802  (target 1500-1800)\n  Protein          41 g  (target 75-110)\n  Carbohydrates    98 g  (target 160-220)\n  Fat              26 g  (target 45-70)\n  Fiber            17 g  (target 25-35)\n\n  Weight           78.4 kg (as of 2026-12-01)"
+  },
+  "day": {
+    "cmd": "ww day 2026-12-03",
+    "out": "2026-12-03\n\n  Points today     21 of 30   (remaining: 9)\n  Weekly allowance 16 of 28   (remaining: 12)\n  Activity         9 earned\n\n  Calories         1184  (target 1500-1800)\n  Protein          58 g  (target 75-110)\n  Carbohydrates    141 g  (target 160-220)\n  Fat              41 g  (target 45-70)\n  Fiber            29 g  (target 25-35)\n\n  Weight           78.4 kg (as of 2026-12-01)"
+  },
+  "tracked": {
+    "cmd": "ww tracked 2026-12-03",
+    "out": "Tracked on 2026-12-03\n\n  morning\n    Overnight oats with berries   6 P   [MEMBERRECIPE/d3m000000000000000000001]\n    Flat white, skimmed milk   2 P   [WWFOOD/d3m000000000000000000002]\n  midday\n    Chickpea & spinach curry   7 P   [MEMBERRECIPE/d3m000000000000000000006]\n  anytime\n    Dark chocolate, 70 %   3 P   [WWFOOD/d3m000000000000000000003]\n    Apple   0 P   [WWFOOD/d3m000000000000000000004]\n    Rye crispbread   3 P   [WWFOOD/d3m000000000000000000005]"
+  },
+  "recipe": {
+    "cmd": "node log-lunch.mjs",
+    "out": "  chickpeas     → Chickpeas, canned, drained\n  spinach       → Spinach, raw\n  coconut milk  → Coconut milk, light\n  onion         → Onion, raw\n  curry paste   → Curry paste, red\n  olive oil     → Olive oil\n  basmati       → Basmati rice, dry\nSaved \"Chickpea & spinach curry\": 7 points per serving\nTracked 1 serving for lunch. 21 of 30 used, 9 left."
+  },
+  "example": {
+    "code": "import { WeightWatchers } from 'unofficial-weightwatchers-mcp';\n\nconst ww = new WeightWatchers(); // uses the session from `ww login`\nconst recipe = await ww.createMemberRecipe({\n  name: 'Chickpea & spinach curry',\n  servingSize: 4,\n  isBlended: false,\n  ingredients: await matchIngredients(ww), // ww.search() per line, see below\n});\nconsole.log(`Saved \"${recipe.name}\": ${recipe.points} points per serving`);\n\nawait ww.track('2026-12-03', [\n  { _id: recipe._id, versionId: recipe.versionId, sourceType: 'MEMBERRECIPE', portionSize: 1, timeOfDay: 'midday' },\n]);\nconst { pointsDetails: p } = await ww.daySummary('2026-12-03');\nconsole.log(`Tracked 1 serving for lunch. ${p.dailyPointsUsed} of ${p.dailyPointTarget} used, ${p.dailyPointsRemaining} left.`);\n\nasync function matchIngredients(ww) {\n  const lines = [['chickpeas', 480], ['spinach', 200], ['coconut milk', 400], ['onion', 1], ['curry paste', 2], ['olive oil', 1], ['basmati', 150]];\n  const items = [];\n  for (const [i, [query, quantity]] of lines.entries()) {\n    const hit = (await ww.search(query, { limit: 1 })).hits[0];\n    console.log(`  ${query.padEnd(13)} → ${hit.name}`);\n    items.push({ itemSequence: i, itemId: hit._id, itemVersionId: hit.versionId, itemType: hit.sourceType, portionId: hit.portionId, quantity });\n  }\n  return items;\n}"
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "generatedFrom": "src/tools/*.js",
+  "totals": {
+    "all": 42,
+    "read": 20,
+    "write": 8,
+    "destructive": 14
+  },
+  "areas": [
+    {
+      "id": "diary",
+      "label": "Diary",
+      "tools": [
+        {
+          "name": "ww_day",
+          "kind": "read",
+          "summary": "Summary of a day: points used, target and remaining, remaining weekly allowance, nutrition against targets and the latest weight."
+        },
+        {
+          "name": "ww_tracked",
+          "kind": "read",
+          "summary": "Foods tracked on a day, grouped by slot (morning, midday, evening, anytime), with entryId (needed for ww_untrack), points and portion."
+        },
+        {
+          "name": "ww_track",
+          "kind": "write",
+          "summary": "Adds entries to the food diary of a day."
+        },
+        {
+          "name": "ww_untrack",
+          "kind": "destructive",
+          "summary": "Removes entries from the food diary of a day, by entryId from ww_tracked."
+        },
+        {
+          "name": "ww_update_tracked",
+          "kind": "destructive",
+          "summary": "Changes entries of a day: the amount (portionSize; for a recipe the number of servings) and/or the meal slot (timeOfDay)."
+        },
+        {
+          "name": "ww_copy_tracked",
+          "kind": "write",
+          "summary": "Copies diary entries from one day to another (for example \"same breakfast as yesterday\")."
+        },
+        {
+          "name": "ww_frequent_and_recent",
+          "kind": "read",
+          "summary": "Frequently and recently tracked entries (up to 25 each)."
+        }
+      ]
+    },
+    {
+      "id": "food-and-points",
+      "label": "Food and points",
+      "tools": [
+        {
+          "name": "ww_search_food",
+          "kind": "read",
+          "summary": "Searches the WW food catalogue and returns candidates with their portions."
+        },
+        {
+          "name": "ww_calculate_points",
+          "kind": "read",
+          "summary": "Calculates the points for nutrition values per portion using the WW formula."
+        }
+      ]
+    },
+    {
+      "id": "own-recipes-and-ww-recipes",
+      "label": "Own recipes and WW recipes",
+      "tools": [
+        {
+          "name": "ww_list_my_recipes",
+          "kind": "read",
+          "summary": "Lists the member's own WW recipes (not WW's catalogue; use ww_search_recipes for that) with points per serving."
+        },
+        {
+          "name": "ww_get_my_recipe",
+          "kind": "read",
+          "summary": "One of the member's own recipes with ingredients, instructions and points per serving as WW computed them."
+        },
+        {
+          "name": "ww_create_my_recipe",
+          "kind": "write",
+          "summary": "Creates a recipe in the member's WW account so that WW computes the points itself."
+        },
+        {
+          "name": "ww_update_my_recipe",
+          "kind": "destructive",
+          "summary": "Changes one of the member's own recipes."
+        },
+        {
+          "name": "ww_delete_my_recipe",
+          "kind": "destructive",
+          "summary": "Deletes one of the member's own recipes."
+        },
+        {
+          "name": "ww_calculate_recipe_points",
+          "kind": "read",
+          "summary": "Preview of the WW points of a recipe from its ingredients (WW foods with portion and quantity) and the number of servings."
+        },
+        {
+          "name": "ww_search_recipes",
+          "kind": "read",
+          "summary": "Searches the WW recipe catalogue (WW's own recipes, not the member's: use ww_list_my_recipes for those) and returns candidates with points per serving."
+        }
+      ]
+    },
+    {
+      "id": "own-foods",
+      "label": "Own foods",
+      "tools": [
+        {
+          "name": "ww_list_my_foods",
+          "kind": "read",
+          "summary": "Lists the foods the member created in WW (own foods, sourceType MEMBERFOOD) with their portions and points."
+        },
+        {
+          "name": "ww_get_my_food",
+          "kind": "read",
+          "summary": "One of the member's own foods with nutrition per portion and points."
+        },
+        {
+          "name": "ww_create_my_food",
+          "kind": "write",
+          "summary": "Creates an own food in WW with one portion and its nutrition values; WW computes the points from them."
+        },
+        {
+          "name": "ww_update_my_food",
+          "kind": "destructive",
+          "summary": "Changes one of the member's own foods."
+        },
+        {
+          "name": "ww_delete_my_food",
+          "kind": "destructive",
+          "summary": "Deletes one of the member's own foods."
+        }
+      ]
+    },
+    {
+      "id": "saved-meals",
+      "label": "Saved meals",
+      "tools": [
+        {
+          "name": "ww_list_my_meals",
+          "kind": "read",
+          "summary": "Lists the member's saved WW meals (named sets of foods, sourceType MEMBERMEAL) with their items and total points."
+        },
+        {
+          "name": "ww_create_my_meal",
+          "kind": "write",
+          "summary": "Saves a meal in WW: a name and a list of foods with portion and quantity."
+        },
+        {
+          "name": "ww_update_my_meal",
+          "kind": "destructive",
+          "summary": "Changes a saved meal."
+        },
+        {
+          "name": "ww_delete_my_meal",
+          "kind": "destructive",
+          "summary": "Deletes a saved meal."
+        }
+      ]
+    },
+    {
+      "id": "favorite-foods",
+      "label": "Favorite foods",
+      "tools": [
+        {
+          "name": "ww_list_favorite_foods",
+          "kind": "read",
+          "summary": "Lists the member's favorite foods with the portion and quantity saved with each."
+        },
+        {
+          "name": "ww_add_favorite_food",
+          "kind": "write",
+          "summary": "Marks a food as favorite, with the portion and quantity it should have in the favorites list."
+        },
+        {
+          "name": "ww_remove_favorite_food",
+          "kind": "destructive",
+          "summary": "Removes a food from the favorites."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "label": "Water",
+      "tools": [
+        {
+          "name": "ww_get_water",
+          "kind": "read",
+          "summary": "Water logged for a day: number of servings, serving size and the total in ml."
+        },
+        {
+          "name": "ww_set_water",
+          "kind": "destructive",
+          "summary": "Sets the water of a day to a number of servings (for example 3 servings of 250 ml)."
+        },
+        {
+          "name": "ww_delete_water",
+          "kind": "destructive",
+          "summary": "Clears the water logged for a day."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "label": "Activity",
+      "tools": [
+        {
+          "name": "ww_search_activity",
+          "kind": "read",
+          "summary": "Searches the WW activity catalogue (for example \"walking\", \"cycling\") and returns activityId, name and intensity descriptor."
+        },
+        {
+          "name": "ww_calculate_activity_points",
+          "kind": "read",
+          "summary": "Preview of the points a number of minutes of an activity earns on a date."
+        },
+        {
+          "name": "ww_activity_week",
+          "kind": "read",
+          "summary": "Logged exercises for the seven days from a start date, with exerciseId (needed for ww_update_activity and ww_delete_activity), minutes, points and the daily totals."
+        },
+        {
+          "name": "ww_log_activity",
+          "kind": "write",
+          "summary": "Logs an exercise (activityId from ww_search_activity, minutes, date, optional time)."
+        },
+        {
+          "name": "ww_update_activity",
+          "kind": "destructive",
+          "summary": "Changes minutes, date and time of a logged exercise (exerciseId from ww_activity_week); WW recalculates the points."
+        },
+        {
+          "name": "ww_delete_activity",
+          "kind": "destructive",
+          "summary": "Deletes a logged exercise (exerciseId from ww_activity_week)."
+        }
+      ]
+    },
+    {
+      "id": "weight-read-only",
+      "label": "Weight (read only)",
+      "tools": [
+        {
+          "name": "ww_weight_entries",
+          "kind": "read",
+          "summary": "The member's weigh-ins, newest first, with date, weight, unit and source."
+        },
+        {
+          "name": "ww_weight_status",
+          "kind": "read",
+          "summary": "Current weight and date, change since the start and since the last weigh-in, plus goal, start weight and weigh-in day from the weight settings."
+        }
+      ]
+    },
+    {
+      "id": "account-and-login",
+      "label": "Account and login",
+      "tools": [
+        {
+          "name": "ww_status",
+          "kind": "read",
+          "summary": "Shows whether a WeightWatchers sign-in is stored: member, region, when the token expires, whether a session is stored and where an unattended re-login would get the password from (env, keychain or none)."
+        },
+        {
+          "name": "ww_login",
+          "kind": "write",
+          "summary": "Starts a sign-in without the terminal: opens a page on this computer (127.0.0.1, protected by a random key) in the default browser, where the user types e-mail and password."
+        }
+      ]
+    },
+    {
+      "id": "raw-api-access",
+      "label": "Raw API access",
+      "tools": [
+        {
+          "name": "ww_api_call",
+          "kind": "destructive",
+          "summary": "Raw call against the WW API for anything without a dedicated tool."
+        }
+      ]
+    }
+  ]
+}
