@@ -25,7 +25,9 @@
   <link rel="preload" href="{{BASE}}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{BASE}}site.css?v={{BUILD}}">
   <script>document.documentElement.classList.add('js')</script>
+  <!--@rybbit-->
   <script type="module" src="{{BASE}}main.js?v={{BUILD}}"></script>
+  <script type="module" src="{{BASE}}track.js?v={{BUILD}}"></script>
   <!--@jsonld-->
 </head>
 <body>
@@ -285,7 +287,7 @@
         <h2 id="recipes-title" class="h2">Paste a recipe and WW works out the points.</h2>
         <p class="lede mt-5">The assistant looks up every ingredient in the WW food database and saves the recipe in your account. The points come from WeightWatchers’ own calculation, and the recipe stays in your list for next time.</p>
         <div class="mt-9 border-t border-line pt-6">
-          <p class="text-[15.5px] leading-relaxed text-ink-2"><strong class="font-semibold text-ink">Recipes in Samsung Food?</strong> Run <a class="link" href="{{SF_REPO}}">Unofficial Samsung Food MCP</a> in the same assistant and ask: “Take my oat pancakes from Samsung Food, save them in WeightWatchers and track one serving for breakfast.” The two servers only share what the assistant passes between them.</p>
+          <p class="text-[15.5px] leading-relaxed text-ink-2"><strong class="font-semibold text-ink">Recipes in Samsung Food?</strong> Run <a class="link" href="{{SF_SITE}}" data-track="sister_site_clicked">Unofficial Samsung Food MCP</a> in the same assistant and ask: “Take my oat pancakes from Samsung Food, save them in WeightWatchers and track one serving for breakfast.” The assistant reads the recipe there, WW works out the points here. The two servers only share what the assistant passes between them. <a class="link" href="{{SF_REPO}}">Source on GitHub</a>.</p>
         </div>
       </div>
 
@@ -413,10 +415,11 @@ Signed in as you@example.com (region de)</code></pre>
 </main>
 
 <footer class="border-t border-line">
-  <div class="wrap grid gap-10 py-12 text-[14px] text-muted md:grid-cols-[1.3fr_1fr_1fr]">
+  <div class="wrap grid gap-10 py-12 text-[14px] text-muted md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
     <div>
       <a href="{{BASE}}" class="flex items-center gap-2.5 text-[15px] text-ink" aria-label="Unofficial WeightWatchers MCP, home"><svg viewBox="0 0 32 32" class="size-6" aria-hidden="true"><!--@mark--></svg><span><span class="text-muted">unofficial</span> <span class="font-semibold">WeightWatchers MCP</span></span></a>
       <p class="mt-4 max-w-[46ch] leading-relaxed">MIT licensed, made by <a class="link" href="https://github.com/derdennis1012">Dennis Bölling</a>. Not affiliated with WW International, Inc.; “WeightWatchers” and “WW” are trademarks of their owners.</p>
+      <p class="mt-3 max-w-[46ch] text-[13px] leading-relaxed">This page counts visits with a self-hosted Rybbit: no cookies, no IP address stored, nothing that identifies you. <button type="button" class="link" data-optout>Turn measurement off</button></p>
     </div>
     <ul class="grid content-start gap-2">
       <li><a class="hover:text-ink" href="{{REPO}}">GitHub</a></li>
@@ -427,9 +430,14 @@ Signed in as you@example.com (region de)</code></pre>
     <ul class="grid content-start gap-2">
       <li><a class="hover:text-ink" href="{{REPO}}/blob/main/SECURITY.md">Security</a></li>
       <li><a class="hover:text-ink" href="{{REPO}}/blob/main/CHANGELOG.md">Changelog</a></li>
-      <li><a class="hover:text-ink" href="{{SF_REPO}}">Unofficial Samsung Food MCP</a></li>
       <li><a class="hover:text-ink" href="https://buymeacoffee.com/qadsoft">Buy me a coffee</a></li>
     </ul>
+    <div>
+      <p class="font-medium text-ink">More from QAD Soft</p>
+      <ul class="mt-2 grid content-start gap-2">
+        <li><a class="hover:text-ink" href="{{SF_SITE}}" data-track="sister_site_clicked">Samsung Food MCP</a><span class="block text-[13px] text-muted">The recipe side: your Samsung Food library for the same assistant.</span></li>
+      </ul>
+    </div>
   </div>
 </footer>
 </body>

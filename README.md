@@ -15,7 +15,7 @@
   <a href="https://github.com/derdennis1012/unofficial-weightwatchers-mcp/actions/workflows/ci.yml"><img src="https://github.com/derdennis1012/unofficial-weightwatchers-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/derdennis1012/unofficial-weightwatchers-mcp" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A520-brightgreen" alt="Node.js 20 or newer">
-  <a href="https://derdennis1012.github.io/unofficial-weightwatchers-mcp/">Website</a>
+  <a href="https://ww-mcp.qadsoft.dev/">Website</a>
   <a href="https://buymeacoffee.com/qadsoft"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support-CF6A17?logo=buymeacoffee&logoColor=white" alt="Buy me a coffee"></a>
 </p>
 
@@ -89,10 +89,11 @@ The region is the domain suffix of your WW site (`weightwatchers.<region>`) and 
 accepted, but nobody has verified them; reports are welcome. Any other value is refused, so your
 password can never be sent to a look-alike domain.
 
-### Combine it with Samsung Food
+### Works well with
 
-Recipes live in [Unofficial Samsung Food MCP](https://github.com/derdennis1012/unofficial-samsung-food-mcp),
-your diary lives here. Run both servers in the same assistant and ask for example: "Take my Samsung Food
+**[Unofficial Samsung Food MCP](https://samsung-food-mcp.qadsoft.dev/)** ([source](https://github.com/derdennis1012/unofficial-samsung-food-mcp)):
+your Samsung Food recipes, collections, meal plan and shopping lists in the same assistant. Recipes live
+there, your diary lives here. Run both servers side by side and ask for example: "Take my Samsung Food
 recipe 'Oat pancakes', save it in WeightWatchers and track one serving for breakfast."
 
 1. The assistant reads the recipe (ingredients, amounts, servings) from Samsung Food.
@@ -103,6 +104,7 @@ recipe 'Oat pancakes', save it in WeightWatchers and track one serving for break
 4. It tracks the portion with `ww_track` (`sourceType` `MEMBERRECIPE`, `portionSize` = servings eaten).
 
 The two projects do not depend on each other; nothing is shared except what the assistant passes between them.
+The other side of this workflow is described on the [Samsung Food MCP site](https://samsung-food-mcp.qadsoft.dev/).
 
 ## Install in Claude Desktop (one click)
 
