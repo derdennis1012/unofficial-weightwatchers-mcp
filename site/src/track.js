@@ -21,7 +21,10 @@ function track(name, props) {
   go();
 }
 
-const place = (el) => el.closest('[data-place]')?.dataset.place ?? el.closest('header, footer, section[id]')?.id ?? el.closest('header, footer')?.tagName.toLowerCase() ?? 'page';
+const place = (el) => {
+  const c = el.closest('[data-place]') ?? el.closest('header, footer, section[id]');
+  return c ? (c.dataset.place ?? (c.id || c.tagName.toLowerCase())) : 'page';
+};
 
 document.addEventListener('click', (e) => {
   const el = e.target instanceof Element ? e.target : null;

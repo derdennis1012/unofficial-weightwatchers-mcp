@@ -40,7 +40,7 @@
       <span class="text-[14.5px] sm:text-[16px]"><span class="text-muted">unofficial</span> <span class="font-semibold tracking-[-0.01em]">WeightWatchers MCP</span></span>
     </a>
     <nav aria-label="Main" class="flex items-center gap-7 text-[15px]">
-      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#ways">Setup</a>
+      <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#ways" data-track="setup_clicked">Setup</a>
       <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#recipes">Recipes</a>
       <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#tools">Tools</a>
       <a class="hidden text-ink-2 hover:text-ink lg:inline" href="#privacy">Privacy</a>
@@ -56,13 +56,13 @@
 <main id="main">
 
   <!-- ================================================================ hero -->
-  <section class="wrap pt-12 pb-10 sm:pt-16 lg:pt-20" aria-labelledby="hero-title">
+  <section class="wrap pt-12 pb-10 sm:pt-16 lg:pt-20" aria-labelledby="hero-title" data-place="hero">
     <h1 id="hero-title" class="display max-w-[1120px] text-[40px] sm:text-[60px] lg:text-[78px]" data-reveal>Your WeightWatchers diary, kept by your AI&nbsp;assistant.</h1>
     <div class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-7 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16" data-reveal style="--d:120ms">
       <p class="lede max-w-[58ch]">Ask for your points, paste a recipe, say what you had for lunch. An unofficial MCP server, CLI, Node library and local HTTP API that let Claude, Cursor or your own code work with your WW account, while WW does the points maths.</p>
       <div class="lg:justify-self-end">
         <div class="flex flex-wrap gap-3">
-          <a class="btn btn-primary" href="#ways">Set it up <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-primary" href="#ways" data-track="setup_clicked">Set it up <svg class="arr size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-quiet" href="{{MCPB}}">Download for Claude Desktop</a>
         </div>
         <p class="mt-4 text-[14px] leading-relaxed text-muted">Free and open source (MIT) · runs on your computer · not affiliated with WeightWatchers</p>
