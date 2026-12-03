@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 
 - Library: documented public API ([docs/library.md](docs/library.md)) with hand-written TypeScript types
@@ -48,7 +50,6 @@ All notable changes to this project are documented here. The format follows
   `npm` environment; the Docker base image is pinned by digest.
 - Docs: data-flow wording corrected (tool results go to the AI assistant's provider), keychain limit documented.
 
-## [0.1.0] - unreleased
 
 First public version, extracted from a private tool and rebuilt as a standalone project.
 
@@ -106,3 +107,6 @@ First public version, extracted from a private tool and rebuilt as a standalone 
   read from the file, is moved into the credential store when possible, and is dropped the next time
   the file is written; a notice is printed.
 - The ingredient matcher (`ww_match_ingredient`). Use `ww_search_food` and let the assistant choose.
+
+[Unreleased]: https://github.com/derdennis1012/unofficial-weightwatchers-mcp/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/derdennis1012/unofficial-weightwatchers-mcp/releases/tag/v0.1.0
