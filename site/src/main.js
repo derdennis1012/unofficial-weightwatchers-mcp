@@ -291,7 +291,7 @@ if (demo && !reduce && !finalOnly) {
 
   // The page opens on the finished moment (the HTML as written). After a pause in view, the demo
   // fades, rewinds and plays the conversation; it loops only while on screen.
-  const HOLD = 2600;
+  const HOLD = 4000;
   let playing = false;
   let visible = false;
   let held = false;
@@ -303,7 +303,7 @@ if (demo && !reduce && !finalOnly) {
       held = true;
     }
     while (visible) {
-      await demo.animate([{ opacity: 1 }, { opacity: 0.35 }], { duration: 350, easing: 'ease-in', fill: 'forwards' }).finished;
+      await demo.animate([{ opacity: 1 }, { opacity: 0.35 }], { duration: 250, easing: 'ease-in', fill: 'forwards' }).finished;
       reset();
       demo.getAnimations().forEach((a) => a.cancel());
       await play();
