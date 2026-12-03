@@ -1,22 +1,10 @@
 /**
- * Paths and settings shared by the core modules. Everything is read at call time, so tests and
- * embedding code can change WW_HOME / WW_REGION without re-importing modules.
+ * Settings shared by the core modules (regions, dates). No node modules, so the core loads anywhere.
+ * The config directory (WW_HOME) lives in ../node/paths.js.
  */
-
-import os from 'node:os';
-import path from 'node:path';
 
 export const DEFAULT_REGION = 'de';
 export const KEYCHAIN_SERVICE = 'unofficial-weightwatchers-mcp';
-
-/** Config directory: $WW_HOME or ~/.weightwatchers. */
-export function configDir(env = process.env) {
-  return env.WW_HOME || path.join(os.homedir(), '.weightwatchers');
-}
-
-export function authFile(env = process.env) {
-  return path.join(configDir(env), 'auth.json');
-}
 
 /**
  * Markets whose weightwatchers.<region> domain belongs to WW. Region = domain suffix of the WW sites

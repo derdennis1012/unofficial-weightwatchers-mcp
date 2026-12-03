@@ -12,7 +12,7 @@
  */
 
 import { execFile } from 'node:child_process';
-import { KEYCHAIN_SERVICE } from './config.js';
+import { KEYCHAIN_SERVICE } from '../core/config.js';
 
 /** Runs a program without a shell. Resolves { code, stdout, stderr }; never rejects for exit codes. */
 export function runProgram(cmd, args, { input, env, timeoutMs = 15000 } = {}) {

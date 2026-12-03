@@ -5,8 +5,9 @@
  */
 
 import { ZodError } from 'zod';
-import { WeightWatchers, WwError } from '../core/client.js';
-import { AuthError } from '../core/auth.js';
+import { WeightWatchers } from '../node/client.js';
+import { WWApiError } from '../core/errors.js';
+import { WWAuthError } from '../core/errors.js';
 import { TOOLS } from '../tools/index.js';
 import { toJsonSchema } from '../tools/schema.js';
 
@@ -27,7 +28,7 @@ export function describeError(err) {
     const issues = err.issues.map((i) => `${i.path.join('.') || 'input'}: ${i.message}`);
     return `Invalid arguments - ${issues.join('; ')}`;
   }
-  if (err instanceof WwError) {
+  if (err instanceof WWApiError) {
     const hint =
       err.status === 401 || err.status === 403
         ? ' (not allowed - sign in again with ww_login)'
@@ -38,7 +39,7 @@ export function describeError(err) {
             : '';
     return `${err.message}${hint}`;
   }
-  if (err instanceof AuthError) return err.message;
+  if (err instanceof WWAuthError) return err.message;
   return String(err?.message ?? err);
 }
 

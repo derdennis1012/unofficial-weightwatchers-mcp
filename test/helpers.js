@@ -3,8 +3,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { Auth } from '../src/core/auth.js';
-import { WeightWatchers } from '../src/core/client.js';
+import { Auth } from '../src/node/auth.js';
+import { WeightWatchers } from '../src/node/client.js';
 import '../src/api/index.js';
 
 export const EMAIL = 'member@example.test';

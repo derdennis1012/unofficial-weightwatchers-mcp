@@ -1,6 +1,10 @@
-import fs from 'node:fs';
+/**
+ * Package version and the User-Agent. `VERSION` is a literal (no fs access, so the core also loads in
+ * edge runtimes and bundlers); test/package.test.js fails if it differs from package.json.
+ * `npm version` keeps it in sync through the "version" script (scripts/sync-version.js).
+ */
 
-export const { version: VERSION } = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+export const VERSION = '0.1.0';
 
 /** A browser-like User-Agent: the WW web app endpoints are meant for browsers. */
 export const USER_AGENT =

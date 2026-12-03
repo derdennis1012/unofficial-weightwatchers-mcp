@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createKeychain } from '../src/core/keychain.js';
+import { createKeychain } from '../src/node/keychain.js';
 import { EMAIL, PASSWORD } from './helpers.js';
 
 function recorder(results = {}) {
