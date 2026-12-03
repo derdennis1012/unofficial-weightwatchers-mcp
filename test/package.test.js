@@ -10,13 +10,13 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 
-test('npm pack contains only src/, bin/, docs/, README.md, CHANGELOG.md, LICENSE and package.json', () => {
+test('npm pack contains only src/, bin/, docs/, types/, examples/, README.md, CHANGELOG.md, LICENSE and package.json', () => {
   const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
   const out = execFileSync(npm, ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
   const [{ files }] = JSON.parse(out);
   const paths = files.map((f) => f.path);
   for (const p of paths) {
-    assert.ok(/^(src|bin|docs)\//.test(p) || ['README.md', 'CHANGELOG.md', 'LICENSE', 'package.json'].includes(p), `unexpected file in package: ${p}`);
+    assert.ok(/^(src|bin|docs|types|examples)\//.test(p) || ['README.md', 'CHANGELOG.md', 'LICENSE', 'package.json'].includes(p), `unexpected file in package: ${p}`);
   }
   for (const required of ['README.md', 'LICENSE', 'package.json', 'src/index.js', 'src/core/client.js', 'bin/ww.js']) {
     assert.ok(paths.includes(required), `missing from package: ${required}`);
@@ -34,6 +34,11 @@ test('package identity', () => {
   assert.equal(server.version, pkg.version);
   assert.equal(server.packages[0].identifier, pkg.name);
   assert.equal(server.packages[0].version, pkg.version);
+});
+
+test('src/core/version.js matches package.json', async () => {
+  const { VERSION } = await import('../src/core/version.js');
+  assert.equal(VERSION, pkg.version, 'run: node scripts/sync-version.js');
 });
 
 test('bin files exist and start with a node shebang', () => {
